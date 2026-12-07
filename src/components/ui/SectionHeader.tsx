@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Badge, type BadgeTone } from './Badge';
+import { MaskedHeading } from './MaskedHeading';
 
 interface SectionHeaderProps {
   eyebrow?: string;
@@ -32,9 +33,12 @@ export function SectionHeader({
     >
       <div className={isCentered ? 'space-y-3' : 'max-w-2xl space-y-3'}>
         {eyebrow && <Badge tone={eyebrowTone}>{eyebrow}</Badge>}
-        <h2 className="text-2xl font-bold tracking-tight sm:text-3xl lg:text-4xl">
+        <MaskedHeading
+          as="h2"
+          className="text-2xl font-medium tracking-[-0.036em] leading-[1.08] sm:text-3xl lg:text-[2.5rem]"
+        >
           {title}
-        </h2>
+        </MaskedHeading>
         {description && (
           <p className="text-sm text-[var(--ink-secondary)] sm:text-base">
             {description}
