@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { ArrowRight, MapPin, Radio } from 'lucide-react';
 import { Badge, Button } from '@/components/ui';
 import SpotlightCard from '@/components/reactbits/SpotlightCard';
+import { useTheme } from '@/hooks/useTheme';
 import type { RoutePath } from '@/types';
 
 interface IndiaNode {
@@ -130,6 +131,9 @@ const INDIA_OUTLINE_PATH =
   'M 218 48 L 254 64 L 278 96 L 266 130 L 296 164 L 332 192 L 382 204 L 424 198 L 468 182 L 502 198 L 490 234 L 456 248 L 444 276 L 418 286 L 408 318 L 368 352 L 332 396 L 292 442 L 284 494 L 260 548 L 236 592 L 216 610 L 196 582 L 178 524 L 154 468 L 138 408 L 128 346 L 94 334 L 74 300 L 106 276 L 92 252 L 134 226 L 152 178 L 178 142 L 174 96 L 194 64 Z';
 
 export function IndiaNetworkMap() {
+  const { theme } = useTheme();
+  const isLight = theme === 'light';
+
   const [activeId, setActiveId] = useState<string>('delhi');
   const activeNode = INDIA_NODES.find((n) => n.id === activeId) ?? INDIA_NODES[0];
   const nodeById = Object.fromEntries(INDIA_NODES.map((n) => [n.id, n]));
@@ -138,18 +142,18 @@ export function IndiaNetworkMap() {
     <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
       {/* Interactive SVG Map Canvas */}
       <div className="lg:col-span-7">
-        <div className="relative overflow-hidden rounded-3xl border border-[var(--border-strong)] bg-[#0D1222] p-4 shadow-[var(--shadow-specular)] sm:p-6">
+        <div className="relative overflow-hidden rounded-3xl border border-[var(--border-strong)] bg-[#EEF2FF] p-4 shadow-[var(--shadow-specular)] dark:bg-[#0D1222] sm:p-6">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_45%_45%,rgba(69,107,255,0.16),transparent_65%)]"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_45%_45%,rgba(69,107,255,0.12),transparent_65%)] dark:bg-[radial-gradient(circle_at_45%_45%,rgba(69,107,255,0.16),transparent_65%)]"
           />
 
-          <div className="relative flex items-center justify-between gap-2 pb-2">
-            <span className="inline-flex items-center gap-2 font-mono-num text-[11px] font-medium text-[#32D6E9] uppercase tracking-wider">
+          <div className="relative flex flex-wrap items-center justify-between gap-2 pb-2">
+            <span className="inline-flex items-center gap-2 font-mono-num text-[11px] font-medium tracking-wider text-[var(--accent-cyan)] uppercase">
               <Radio className="h-3.5 w-3.5 animate-pulse" />
               National Youth Network Map
             </span>
-            <span className="font-mono-num text-[11px] text-[#A3AAC0]">
+            <span className="font-mono-num text-[11px] text-[var(--ink-secondary)] dark:text-[#A3AAC0]">
               Click or hover any city node
             </span>
           </div>
@@ -162,8 +166,16 @@ export function IndiaNetworkMap() {
           >
             <defs>
               <linearGradient id="india-fill" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#131B36" stopOpacity="0.95" />
-                <stop offset="100%" stopColor="#090D1C" stopOpacity="0.95" />
+                <stop
+                  offset="0%"
+                  stopColor={isLight ? '#FFFFFF' : '#131B36'}
+                  stopOpacity="0.96"
+                />
+                <stop
+                  offset="100%"
+                  stopColor={isLight ? '#E0E7FF' : '#090D1C'}
+                  stopOpacity="0.96"
+                />
               </linearGradient>
               <linearGradient id="edge-grad" x1="0%" y1="0%" x2="100%" y2="100%">
                 <stop offset="0%" stopColor="#456BFF" />
@@ -173,14 +185,28 @@ export function IndiaNetworkMap() {
             </defs>
 
             {/* Subtle Radar Concentric Rings */}
-            <circle cx="235" cy="330" r="140" fill="none" stroke="rgba(69,107,255,0.1)" strokeDasharray="4 6" />
-            <circle cx="235" cy="330" r="230" fill="none" stroke="rgba(128,85,255,0.09)" strokeDasharray="4 8" />
+            <circle
+              cx="235"
+              cy="330"
+              r="140"
+              fill="none"
+              stroke={isLight ? 'rgba(54,89,245,0.15)' : 'rgba(69,107,255,0.1)'}
+              strokeDasharray="4 6"
+            />
+            <circle
+              cx="235"
+              cy="330"
+              r="230"
+              fill="none"
+              stroke={isLight ? 'rgba(109,61,242,0.12)' : 'rgba(128,85,255,0.09)'}
+              strokeDasharray="4 8"
+            />
 
             {/* India Silhouette */}
             <path
               d={INDIA_OUTLINE_PATH}
               fill="url(#india-fill)"
-              stroke="rgba(69, 107, 255, 0.45)"
+              stroke={isLight ? 'rgba(54, 89, 245, 0.5)' : 'rgba(69, 107, 255, 0.45)'}
               strokeWidth="2"
               strokeLinejoin="round"
             />
@@ -199,7 +225,13 @@ export function IndiaNetworkMap() {
                   key={`${fromId}-${toId}`}
                   d={`M ${from.x} ${from.y} Q ${midX} ${midY} ${to.x} ${to.y}`}
                   fill="none"
-                  stroke={isHighlighted ? 'url(#edge-grad)' : 'rgba(163, 170, 192, 0.2)'}
+                  stroke={
+                    isHighlighted
+                      ? 'url(#edge-grad)'
+                      : isLight
+                        ? 'rgba(51, 62, 94, 0.22)'
+                        : 'rgba(163, 170, 192, 0.2)'
+                  }
                   strokeWidth={isHighlighted ? 2.4 : 1.1}
                   strokeDasharray={isHighlighted ? '6 5' : undefined}
                   className="transition-all duration-300"
@@ -211,7 +243,13 @@ export function IndiaNetworkMap() {
             {INDIA_NODES.map((node) => {
               const isSelected = node.id === activeId;
               const isVerified = node.status === 'verified';
-              const pinColor = isVerified ? '#32D6E9' : '#8055FF';
+              const pinColor = isVerified
+                ? isLight
+                  ? '#0E7490'
+                  : '#32D6E9'
+                : isLight
+                  ? '#6D3DF2'
+                  : '#8055FF';
 
               return (
                 <g
@@ -243,13 +281,21 @@ export function IndiaNetworkMap() {
                   <circle
                     r={isSelected ? 8 : 6}
                     fill={pinColor}
-                    stroke="#080B16"
+                    stroke={isLight ? '#FFFFFF' : '#080B16'}
                     strokeWidth="2.2"
                   />
                   <text
                     x="12"
                     y="4"
-                    fill={isSelected ? '#F5F7FF' : '#A3AAC0'}
+                    fill={
+                      isSelected
+                        ? isLight
+                          ? '#0B1021'
+                          : '#F5F7FF'
+                        : isLight
+                          ? '#333E5E'
+                          : '#A3AAC0'
+                    }
                     fontSize="12"
                     fontWeight={isSelected ? '600' : '500'}
                     fontFamily="Space Grotesk, sans-serif"
@@ -262,14 +308,14 @@ export function IndiaNetworkMap() {
           </svg>
 
           {/* Map Legend */}
-          <div className="relative z-10 mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.07] pt-3 text-xs text-[#A3AAC0]">
+          <div className="relative z-10 mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-3 text-xs text-[var(--ink-secondary)] dark:border-white/[0.07] dark:text-[#A3AAC0]">
             <div className="flex flex-wrap items-center gap-4">
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-full bg-[#32D6E9]" />
+                <span className="h-2.5 w-2.5 rounded-full bg-[var(--accent-cyan)]" />
                 Verified InteractUp Hub / Chapter
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-full bg-[#8055FF]" />
+                <span className="h-2.5 w-2.5 rounded-full bg-[var(--accent-violet)]" />
                 Illustrative Demo Network Node
               </span>
             </div>
@@ -281,9 +327,10 @@ export function IndiaNetworkMap() {
       {/* Right Interactive Location Inspector */}
       <div className="space-y-4 lg:col-span-5">
         <SpotlightCard
+          theme={theme}
           spotlightColor="#456BFF"
           borderGlow={0.9}
-          className="rounded-3xl border border-[var(--border-strong)] bg-[#0D1222] p-6 sm:p-7"
+          className="rounded-3xl border border-[var(--border-strong)] bg-white p-6 dark:bg-[#0D1222] sm:p-7"
         >
           <motion.div
             key={activeNode.id}
@@ -296,7 +343,7 @@ export function IndiaNetworkMap() {
               <Badge tone={activeNode.status === 'verified' ? 'emerald' : 'indigo'}>
                 {activeNode.tag}
               </Badge>
-              <span className="font-mono-num text-xs text-[#A3AAC0]">
+              <span className="font-mono-num text-xs text-[var(--ink-muted)] dark:text-[#A3AAC0]">
                 {activeNode.region}
               </span>
             </div>
@@ -304,15 +351,17 @@ export function IndiaNetworkMap() {
             <div className="flex items-center gap-2.5">
               <MapPin
                 className={`h-5 w-5 shrink-0 ${
-                  activeNode.status === 'verified' ? 'text-[#32D6E9]' : 'text-[#8055FF]'
+                  activeNode.status === 'verified'
+                    ? 'text-[var(--accent-cyan)]'
+                    : 'text-[var(--accent-violet)]'
                 }`}
               />
-              <h3 className="text-2xl font-semibold text-[#F5F7FF]">
+              <h3 className="text-2xl font-semibold text-[var(--ink-primary)] dark:text-[#F5F7FF]">
                 {activeNode.city}
               </h3>
             </div>
 
-            <p className="text-sm leading-relaxed text-[#A3AAC0]">
+            <p className="text-sm leading-relaxed text-[var(--ink-secondary)] dark:text-[#A3AAC0]">
               {activeNode.summary}
             </p>
 
@@ -342,7 +391,7 @@ export function IndiaNetworkMap() {
                   key={node.id}
                   type="button"
                   onClick={() => setActiveId(node.id)}
-                  className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition-all cursor-pointer ${
+                  className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition-all cursor-pointer sm:min-h-[34px] ${
                     selected
                       ? 'bg-[#456BFF] text-white shadow-[0_6px_18px_-6px_rgba(69,107,255,0.75)]'
                       : 'bg-[var(--bg-muted)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
@@ -350,7 +399,13 @@ export function IndiaNetworkMap() {
                 >
                   <span
                     className={`h-1.5 w-1.5 rounded-full ${
-                      node.status === 'verified' ? 'bg-[#32D6E9]' : 'bg-[#8055FF]'
+                      node.status === 'verified'
+                        ? selected
+                          ? 'bg-white'
+                          : 'bg-[var(--accent-cyan)]'
+                        : selected
+                          ? 'bg-white'
+                          : 'bg-[var(--accent-violet)]'
                     }`}
                   />
                   {node.city}

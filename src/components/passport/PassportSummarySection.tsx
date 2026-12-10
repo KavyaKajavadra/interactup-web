@@ -22,10 +22,10 @@ export function PassportSummarySection({
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-2xl font-bold">Your Saved Circles & Speaker History</h2>
+          <h2 className="text-2xl font-bold">Your Saved Circles &amp; Speaker History</h2>
           <p className="text-sm text-[var(--ink-secondary)]">
-            Persisted automatically in your browser&rsquo;s local storage—print or export as PDF
-            anytime.
+            Review your shortlisted circles, unlocked milestones, and 30-second speaking logs—print
+            or export as PDF anytime.
           </p>
         </div>
         <Button
@@ -61,7 +61,7 @@ export function PassportSummarySection({
       <div className="grid gap-6 lg:grid-cols-2">
         {/* Saved Initiatives */}
         <Card padding="lg" className="space-y-4">
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <h3 className="flex items-center gap-2 text-lg font-bold">
               <Bookmark className="h-4.5 w-4.5 text-[var(--accent-primary)]" />
               Saved Initiatives ({savedInitiatives.length})
@@ -81,9 +81,9 @@ export function PassportSummarySection({
               {savedInitiatives.map((item) => (
                 <li
                   key={item.id}
-                  className="flex items-center justify-between gap-3 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-muted)] p-3"
+                  className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-muted)] p-3"
                 >
-                  <div className="min-w-0">
+                  <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-semibold text-[var(--ink-primary)]">
                       {item.title}
                     </p>
@@ -104,7 +104,7 @@ export function PassportSummarySection({
                       type="button"
                       onClick={() => onRemoveSaved(item.id)}
                       aria-label={`Remove ${item.title} from saved circles`}
-                      className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border-subtle)] text-[var(--ink-muted)] hover:border-red-500/40 hover:text-[var(--accent-coral)] cursor-pointer"
+                      className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--border-subtle)] text-[var(--ink-muted)] hover:border-red-500/40 hover:text-[var(--accent-coral)] cursor-pointer"
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>
@@ -127,7 +127,7 @@ export function PassportSummarySection({
 
         {/* Recent 30s Speaker Lab History */}
         <Card padding="lg" className="space-y-4">
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <h3 className="flex items-center gap-2 text-lg font-bold">
               <Mic className="h-4.5 w-4.5 text-[var(--accent-emerald)]" />
               30s Speaker Lab History ({passport.boothSessions.length})
@@ -136,7 +136,7 @@ export function PassportSummarySection({
               <button
                 type="button"
                 onClick={onClearHistory}
-                className="text-xs font-medium text-[var(--ink-muted)] hover:text-[var(--accent-coral)] cursor-pointer"
+                className="inline-flex min-h-[40px] items-center rounded-lg px-2.5 text-xs font-medium text-[var(--ink-muted)] hover:bg-[var(--bg-muted)] hover:text-[var(--accent-coral)] cursor-pointer"
               >
                 Clear History
               </button>
@@ -148,12 +148,19 @@ export function PassportSummarySection({
               {passport.boothSessions.slice(0, 5).map((session) => (
                 <li
                   key={session.id}
-                  className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-muted)] p-3 space-y-1.5"
+                  className="space-y-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-muted)] p-3"
                 >
-                  <div className="flex items-center justify-between gap-2">
-                    <Badge tone={session.usedFallbackTimer ? 'amber' : 'emerald'}>
-                      {session.usedFallbackTimer ? 'Timed Practice' : `${session.wpm} WPM`}
-                    </Badge>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <Badge tone={session.usedFallbackTimer ? 'amber' : 'emerald'}>
+                        {session.usedFallbackTimer ? 'Timed Practice' : `${session.wpm} WPM`}
+                      </Badge>
+                      {session.selfEvaluation && (
+                        <Badge tone="indigo">
+                          Self-Check: {session.selfEvaluation.score}/{session.selfEvaluation.total}
+                        </Badge>
+                      )}
+                    </div>
                     <span className="font-mono-num text-[11px] text-[var(--ink-muted)]">
                       {new Date(session.completedAt).toLocaleDateString()} · {session.durationSec}s
                     </span>

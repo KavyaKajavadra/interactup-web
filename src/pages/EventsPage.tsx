@@ -86,6 +86,7 @@ export function EventsPage() {
       <section className="border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]">
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
           <SectionHeader
+            as="h1"
             eyebrow="Event Vault & Announcements"
             eyebrowTone="indigo"
             title="Interactive Event Explorer & Speaker Vault"

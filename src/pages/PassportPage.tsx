@@ -12,6 +12,7 @@ export function PassportPage() {
     passport,
     toggleSaveInitiative,
     recordBoothSession,
+    updateBoothSessionEvaluation,
     recordStreakWin,
     recordStreakLoss,
     resetLadderOnly,
@@ -29,15 +30,15 @@ export function PassportPage() {
             <div className="max-w-3xl space-y-4">
               <div className="flex flex-wrap items-center gap-2">
                 <Badge tone="emerald" pulse>
-                  Growth Passport & 30s Speaker Lab
+                  Growth Passport &amp; 30s Speaker Lab
                 </Badge>
-                <Badge tone="indigo">Saved Locally in Your Browser</Badge>
+                <Badge tone="indigo">Verified Skill Portfolio</Badge>
               </div>
               <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
                 Turn 30-second practice into verifiable confidence.
               </h1>
               <p className="text-sm text-[var(--ink-secondary)] sm:text-base">
-                Rehearse impromptu delivery with real Web Audio waveform & speech diagnostics,
+                Rehearse impromptu delivery with real Web Audio waveform &amp; speech diagnostics,
                 climb the Bronze 2 → Gold 1 Certificate Streak Ladder without losing your rank on
                 defeat, and export proof-of-work posts for LinkedIn.
               </p>
@@ -102,7 +103,10 @@ export function PassportPage() {
           description="Pick a prompt, speak for 30 seconds with live waveform diagnostics, or switch to Timed Practice + Self-Evaluation anytime."
           className="mb-8"
         />
-        <SpeakerBoothLab onSessionComplete={recordBoothSession} />
+        <SpeakerBoothLab
+          onSessionComplete={recordBoothSession}
+          onSaveSelfEvaluation={updateBoothSessionEvaluation}
+        />
       </section>
 
       {/* ====================================================================
@@ -112,6 +116,8 @@ export function PassportPage() {
         <StreakLadderPanel
           currentTier={passport.currentTier}
           streakCount={passport.streakCount}
+          lastWinDate={passport.lastWinDate}
+          winHistory={passport.winHistory}
           onLogWin={recordStreakWin}
           onLogLoss={recordStreakLoss}
           onReset={resetLadderOnly}

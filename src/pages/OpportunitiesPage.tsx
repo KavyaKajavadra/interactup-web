@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import {
   ArrowRight,
   ArrowUpRight,
@@ -62,13 +63,40 @@ const FORMAT_SELECT_OPTIONS: { value: FormatScope; label: string }[] = [
 
 export function OpportunitiesPage() {
   const { passport, toggleSaveInitiative } = usePassport();
+  const [searchParams, setSearchParams] = useSearchParams();
 
-  const [searchQuery, setSearchQuery] = useState('');
-  const [category, setCategory] = useState<CategoryScope>('all');
+  const initialQuery = searchParams.get('q') ?? '';
+  const paramCategory = searchParams.get('category') as CategoryScope | null;
+  const validParamCategory =
+    paramCategory && CATEGORY_TABS.some((t) => t.id === paramCategory)
+      ? paramCategory
+      : 'all';
+
+  const [searchQuery, setSearchQuery] = useState(initialQuery);
+  const [category, setCategory] = useState<CategoryScope>(validParamCategory);
   const [audienceFilter, setAudienceFilter] = useState<AudienceScope>('all');
   const [formatFilter, setFormatFilter] = useState<FormatScope>('all');
   const [savedOnly, setSavedOnly] = useState(false);
   const [activeBrief, setActiveBrief] = useState<Initiative | null>(null);
+
+  useEffect(() => {
+    const q = searchParams.get('q') ?? '';
+    const cat = searchParams.get('category') as CategoryScope | null;
+    if (q) {
+      setSearchQuery(q);
+    }
+    if (cat && CATEGORY_TABS.some((t) => t.id === cat)) {
+      setCategory(cat);
+    }
+    if (q || cat) {
+      window.setTimeout(() => {
+        document.getElementById('initiatives-directory')?.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start',
+        });
+      }, 100);
+    }
+  }, [searchParams]);
 
   const filteredInitiatives = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -108,6 +136,9 @@ export function OpportunitiesPage() {
     setAudienceFilter('all');
     setFormatFilter('all');
     setSavedOnly(false);
+    if (searchParams.has('q') || searchParams.has('category')) {
+      setSearchParams({}, { replace: true });
+    }
   }
 
   return (
@@ -175,7 +206,10 @@ export function OpportunitiesPage() {
       {/* ====================================================================
           3. FILTERABLE INITIATIVES DIRECTORY
       ==================================================================== */}
-      <section className="mx-auto max-w-7xl px-4 pt-14 sm:px-6 lg:px-8 lg:pt-16">
+      <section
+        id="initiatives-directory"
+        className="mx-auto max-w-7xl px-4 pt-14 scroll-mt-20 sm:px-6 lg:px-8 lg:pt-16"
+      >
         <SectionHeader
           eyebrow="Verified Directory"
           eyebrowTone="emerald"
@@ -328,12 +362,12 @@ export function OpportunitiesPage() {
           <Card tone="obsidian" padding="lg" className="flex flex-col justify-between space-y-5">
             <div className="space-y-3">
               <Badge tone="emerald">
-                <Sparkles className="h-3.5 w-3.5" /> Next Step: Practice & Track
+                <Sparkles className="h-3.5 w-3.5" /> Next Step: Practice &amp; Track
               </Badge>
-              <h3 className="text-2xl font-bold text-white">
+              <h3 className="text-2xl font-bold text-[var(--ink-primary)] dark:text-white">
                 Warm up in the 30-Second Speaker Booth
               </h3>
-              <p className="text-sm text-slate-300">
+              <p className="text-sm text-[var(--ink-secondary)] dark:text-slate-300">
                 Before joining your first fluency batch or weekend showcase, test your pacing in
                 the Growth Passport&rsquo;s live Speaker Booth, track your Bronze 2 → Gold 1 Streak
                 Ladder, and generate your LinkedIn proof-of-work post.
@@ -353,7 +387,6 @@ export function OpportunitiesPage() {
                 variant="outline"
                 size="md"
                 leftIcon={<Compass className="h-4 w-4" />}
-                className="border-slate-700 text-slate-100 hover:bg-slate-800"
               >
                 View Live Showcases
               </Button>
