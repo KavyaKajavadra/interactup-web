@@ -125,6 +125,14 @@ export type StreakTier =
   | 'GOLD 2'
   | 'GOLD 1';
 
+export interface SpeechSelfEvaluation {
+  checkedIds: string[];
+  score: number;
+  total: number;
+  manualNotes?: string;
+  submittedAt: string;
+}
+
 export interface SpeechSessionResult {
   id: string;
   promptTopic: string;
@@ -135,6 +143,17 @@ export interface SpeechSessionResult {
   transcript: string;
   usedFallbackTimer: boolean;
   completedAt: string;
+  selfEvaluation?: SpeechSelfEvaluation;
+}
+
+export interface StreakWinEntry {
+  id: string;
+  category: string;
+  details: string;
+  proofLink?: string;
+  loggedAt: string;
+  dateKey: string;
+  tierAwarded: StreakTier;
 }
 
 export interface PassportState {
@@ -143,6 +162,9 @@ export interface PassportState {
   savedInitiativeIds: string[];
   boothSessions: SpeechSessionResult[];
   completedMilestones: string[];
+  lastWinDate?: string;
+  lastWinTimestamp?: number;
+  winHistory?: StreakWinEntry[];
 }
 
 /* ============================================================================

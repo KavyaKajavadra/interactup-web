@@ -70,16 +70,16 @@ export function Navbar({
   return (
     <header
       ref={navRef}
-      className="sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[var(--bg-glass)] backdrop-blur-xl"
+      className="sticky top-0 z-40 w-full overflow-x-clip border-b border-[var(--border-subtle)] bg-[var(--bg-glass)] backdrop-blur-xl"
     >
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-3.5 sm:gap-3 sm:px-6 lg:px-8">
         {/* Brand Wordmark */}
         <Link
           to="/"
           onClick={() => setMobileOpen(false)}
-          className="flex items-center gap-2.5 rounded-full py-1 pr-2 transition-opacity hover:opacity-90"
+          className="flex min-w-0 items-center gap-2 rounded-full py-1 pr-1 transition-opacity hover:opacity-90 sm:gap-2.5 sm:pr-2"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-[#456BFF] to-[#8055FF] shadow-[0_6px_18px_-4px_rgba(69,107,255,0.6)]">
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#456BFF] to-[#8055FF] shadow-[0_6px_18px_-4px_rgba(69,107,255,0.6)]">
             <svg viewBox="0 0 64 64" className="h-5 w-5" fill="none" aria-hidden="true">
               <circle cx="20" cy="20" r="5" fill="#32D6E9" />
               <circle cx="44" cy="20" r="5" fill="#F5F7FF" />
@@ -92,11 +92,11 @@ export function Navbar({
               />
             </svg>
           </span>
-          <span className="flex flex-col leading-none">
-            <span className="font-[var(--font-display)] text-[15px] font-bold tracking-[-0.02em] text-[var(--ink-primary)]">
+          <span className="flex min-w-0 flex-col leading-none">
+            <span className="truncate font-[var(--font-display)] text-[15px] font-bold tracking-[-0.02em] text-[var(--ink-primary)]">
               InteractUp
             </span>
-            <span className="font-mono-num text-[9px] font-medium tracking-widest text-[#32D6E9] uppercase">
+            <span className="truncate font-mono-num text-[9px] font-medium tracking-widest text-[var(--accent-cyan)] uppercase">
               National Youth Ecosystem
             </span>
           </span>
@@ -288,12 +288,12 @@ export function Navbar({
         </nav>
 
         {/* Right Controls */}
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           <button
             type="button"
             onClick={onOpenCommandPalette}
             aria-label="Open quick search command palette"
-            className="hidden h-9 items-center gap-2 rounded-full bg-[var(--bg-well)] px-3 text-xs font-medium text-[var(--ink-secondary)] shadow-[inset_0_0_0_1px_var(--border-subtle)] transition-colors hover:bg-[var(--bg-muted)] hover:text-[var(--ink-primary)] cursor-pointer sm:inline-flex"
+            className="hidden h-10 items-center gap-2 rounded-full bg-[var(--bg-well)] px-3 text-xs font-medium text-[var(--ink-secondary)] shadow-[inset_0_0_0_1px_var(--border-subtle)] transition-colors hover:bg-[var(--bg-muted)] hover:text-[var(--ink-primary)] cursor-pointer sm:inline-flex"
           >
             <Search className="h-3.5 w-3.5" />
             <span className="hidden md:inline">Search</span>
@@ -306,7 +306,7 @@ export function Navbar({
             type="button"
             onClick={onToggleTheme}
             aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[var(--bg-well)] text-[var(--ink-secondary)] shadow-[inset_0_0_0_1px_var(--border-subtle)] transition-colors hover:bg-[var(--bg-muted)] hover:text-[var(--ink-primary)] cursor-pointer"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[var(--bg-well)] text-[var(--ink-secondary)] shadow-[inset_0_0_0_1px_var(--border-subtle)] transition-colors hover:bg-[var(--bg-muted)] hover:text-[var(--ink-primary)] cursor-pointer"
           >
             {theme === 'dark' ? (
               <Sun className="h-4 w-4 text-amber-300" />
@@ -315,15 +315,16 @@ export function Navbar({
             )}
           </button>
 
-          <Button
-            href={OFFICIAL_LINKS.whatsappCommunity}
-            variant="primary"
-            size="sm"
-            rightIcon={<ArrowUpRight className="h-3.5 w-3.5" />}
-            className="hidden sm:inline-flex"
-          >
-            Join InteractUp
-          </Button>
+          <div className="hidden sm:block">
+            <Button
+              href={OFFICIAL_LINKS.whatsappCommunity}
+              variant="primary"
+              size="sm"
+              rightIcon={<ArrowUpRight className="h-3.5 w-3.5" />}
+            >
+              Join InteractUp
+            </Button>
+          </div>
 
           {/* Mobile Menu Toggle */}
           <button
@@ -331,7 +332,7 @@ export function Navbar({
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[var(--bg-well)] text-[var(--ink-primary)] shadow-[inset_0_0_0_1px_var(--border-subtle)] xl:hidden cursor-pointer"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[var(--bg-well)] text-[var(--ink-primary)] shadow-[inset_0_0_0_1px_var(--border-subtle)] xl:hidden cursor-pointer"
           >
             {mobileOpen ? <X className="h-4.5 w-4.5" /> : <Menu className="h-4.5 w-4.5" />}
           </button>
@@ -340,14 +341,14 @@ export function Navbar({
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-4 xl:hidden">
-          <nav aria-label="Mobile navigation" className="grid gap-1 sm:grid-cols-2">
+        <div className="max-h-[calc(100vh-4rem)] overflow-y-auto border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-4 shadow-[var(--shadow-elevated)] xl:hidden">
+          <nav aria-label="Mobile navigation" className="grid gap-1.5 sm:grid-cols-2">
             <NavLink
               to="/"
               end
               onClick={() => setMobileOpen(false)}
               className={({ isActive }) =>
-                `rounded-xl px-3.5 py-2.5 text-sm font-medium ${
+                `flex min-h-[44px] items-center rounded-xl px-3.5 py-2.5 text-sm font-medium ${
                   isActive
                     ? 'bg-[var(--bg-muted)] text-[var(--ink-primary)] shadow-[inset_0_0_0_1px_var(--border-strong)]'
                     : 'text-[var(--ink-secondary)] hover:bg-[var(--bg-muted)]/60'
@@ -362,7 +363,7 @@ export function Navbar({
                 to={route.path}
                 onClick={() => setMobileOpen(false)}
                 className={({ isActive }) =>
-                  `rounded-xl px-3.5 py-2.5 text-sm font-medium ${
+                  `flex min-h-[44px] items-center rounded-xl px-3.5 py-2.5 text-sm font-medium ${
                     isActive
                       ? 'bg-[var(--bg-muted)] text-[var(--ink-primary)] shadow-[inset_0_0_0_1px_var(--border-strong)]'
                       : 'text-[var(--ink-secondary)] hover:bg-[var(--bg-muted)]/60'
@@ -375,13 +376,13 @@ export function Navbar({
             <Link
               to="/#contact"
               onClick={() => setMobileOpen(false)}
-              className="rounded-xl px-3.5 py-2.5 text-sm font-medium text-[var(--ink-secondary)] hover:bg-[var(--bg-muted)]/60"
+              className="flex min-h-[44px] items-center rounded-xl px-3.5 py-2.5 text-sm font-medium text-[var(--ink-secondary)] hover:bg-[var(--bg-muted)]/60"
             >
               Contact
             </Link>
           </nav>
 
-          <div className="mt-4 flex flex-col gap-2 border-t border-[var(--border-subtle)] pt-4 sm:flex-row">
+          <div className="mt-4 flex flex-col gap-2.5 border-t border-[var(--border-subtle)] pt-4 sm:flex-row">
             <Button
               variant="secondary"
               size="md"

@@ -15,7 +15,7 @@ export const OFFICIAL_LINKS = {
   partnershipWhatsApp: 'https://wa.me/918383848516',
   connectCircleForm: 'https://forms.gle/EJ5njy2RpcLyCZdo7',
   fluencyCoachingForm: 'https://forms.gle/SZy3e6jAoV2F4b1NA',
-  linkedInBranding: 'https://lnkd.in/dD9iUi76',
+  linkedInBranding: 'https://www.linkedin.com/company/interactup/',
   mindNutrientsForm: 'https://forms.gle/HPDf9FKAobU9k91t7',
   blueprintSyndicateForm: 'https://forms.gle/HYiU5XBBmQqhFTzx6',
   weirdoTheatreForm: 'https://forms.gle/PW6s6u4vn4RMKpxs8',

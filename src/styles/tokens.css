@@ -10,48 +10,50 @@
 }
 
 :root {
-  /* Light Companion Palette */
-  --bg-canvas: #f5f7ff;
+  /* Light Companion Palette (High-Contrast WCAG AA) */
+  --bg-canvas: #f4f6fc;
   --bg-surface: #ffffff;
-  --bg-glass: rgba(245, 247, 255, 0.84);
-  --bg-muted: #eaeefc;
-  --bg-well: rgba(8, 11, 22, 0.045);
-  --bg-frame: rgba(69, 107, 255, 0.055);
+  --bg-glass: rgba(255, 255, 255, 0.88);
+  --bg-muted: #e9eefb;
+  --bg-well: rgba(15, 23, 42, 0.045);
+  --bg-frame: rgba(54, 89, 245, 0.075);
 
-  --border-subtle: rgba(8, 11, 22, 0.09);
-  --border-strong: rgba(69, 107, 255, 0.25);
-  --ink-primary: #080b16;
-  --ink-secondary: #434c6b;
-  --ink-muted: #6c7596;
+  --border-subtle: rgba(15, 23, 42, 0.13);
+  --border-strong: rgba(54, 89, 245, 0.34);
+  --ink-primary: #0b1021;
+  --ink-secondary: #333e5e;
+  --ink-muted: #525d80;
 
-  --accent-primary: #456bff;
-  --accent-primary-hover: #3358ee;
-  --accent-primary-soft: rgba(69, 107, 255, 0.11);
-  --accent-violet: #8055ff;
-  --accent-violet-soft: rgba(128, 85, 255, 0.12);
-  --accent-cyan: #0891b2;
-  --accent-cyan-soft: rgba(50, 214, 233, 0.14);
-  --accent-glow: rgba(69, 107, 255, 0.24);
+  --accent-primary: #3659f5;
+  --accent-primary-hover: #2746d8;
+  --accent-primary-soft: rgba(54, 89, 245, 0.11);
+  --accent-violet: #6d3df2;
+  --accent-violet-soft: rgba(109, 61, 242, 0.11);
+  --accent-cyan: #0e7490;
+  --accent-cyan-soft: rgba(14, 116, 144, 0.11);
+  --accent-glow: rgba(54, 89, 245, 0.22);
 
-  --accent-emerald: #059669;
-  --accent-emerald-soft: rgba(5, 150, 105, 0.11);
-  --accent-amber: #d97706;
-  --accent-amber-soft: rgba(217, 119, 6, 0.12);
+  --accent-emerald: #047857;
+  --accent-emerald-soft: rgba(4, 120, 87, 0.11);
+  --accent-amber: #b45309;
+  --accent-amber-soft: rgba(180, 83, 9, 0.11);
   --accent-coral: #dc2626;
   --accent-coral-soft: rgba(220, 38, 38, 0.11);
 
   --shadow-specular:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    inset 0 0 0 1px rgba(8, 11, 22, 0.07),
-    0 24px 54px -22px rgba(8, 11, 22, 0.16);
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 0 0 1px rgba(15, 23, 42, 0.1),
+    0 20px 44px -20px rgba(15, 23, 42, 0.15);
   --shadow-card:
-    inset 0 1px 0 rgba(255, 255, 255, 0.8),
-    0 2px 6px rgba(8, 11, 22, 0.04),
-    0 14px 32px -18px rgba(8, 11, 22, 0.12);
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 0 0 1px rgba(15, 23, 42, 0.09),
+    0 4px 12px -4px rgba(15, 23, 42, 0.06),
+    0 14px 30px -18px rgba(15, 23, 42, 0.12);
   --shadow-elevated:
     inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    0 28px 64px -20px rgba(69, 107, 255, 0.22);
-  --focus-ring: 0 0 0 3px rgba(69, 107, 255, 0.35);
+    inset 0 0 0 1px rgba(54, 89, 245, 0.24),
+    0 24px 56px -20px rgba(54, 89, 245, 0.22);
+  --focus-ring: 0 0 0 3px rgba(54, 89, 245, 0.35);
 
   --radius-sm: 0.625rem;
   --radius-md: 1rem;
@@ -71,7 +73,7 @@
   --border-strong: rgba(69, 107, 255, 0.32);
   --ink-primary: #f5f7ff;
   --ink-secondary: #a3aac0;
-  --ink-muted: #727b99;
+  --ink-muted: #7b84a3;
 
   --accent-primary: #456bff;
   --accent-primary-hover: #6485ff;
