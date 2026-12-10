@@ -11,13 +11,23 @@ interface AppShellProps {
 }
 
 export function AppShell({ children }: AppShellProps) {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   const { theme, toggleTheme } = useTheme();
   const { isOpen, open, close } = useCommandPalette();
 
   useEffect(() => {
+    if (hash) {
+      const targetId = hash.replace(/^#/, '');
+      window.setTimeout(() => {
+        const el = document.getElementById(targetId);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth' });
+        }
+      }, 60);
+      return;
+    }
     window.scrollTo({ top: 0, behavior: 'auto' });
-  }, [pathname]);
+  }, [pathname, hash]);
 
   return (
     <div className="flex min-h-screen flex-col bg-[var(--bg-canvas)] text-[var(--ink-primary)]">

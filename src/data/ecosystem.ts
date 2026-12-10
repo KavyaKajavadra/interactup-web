@@ -2,6 +2,7 @@ import type {
   AudiencePathway,
   CommandAction,
   EcosystemNode,
+  EventItem,
   ImpactMetric,
 } from '@/types';
 
@@ -324,6 +325,65 @@ export const VERIFIED_LEADER_MENTIONS = [
   'Rajeev Tiwari',
   'Darpan Vashishtha',
   'CA & CFA Elite Panel',
+];
+
+export const FEATURED_SHOWCASES: EventItem[] = [
+  {
+    id: 'home-evt-fluency',
+    title: "Mrs. Shukla's Fluency Chapters: Mon/Wed Slots Open",
+    kind: 'announcement',
+    speakerOrHost: 'Mrs. Shukla',
+    roleOrOrg: 'InteractUp Fluency Chapter',
+    dateLabel: 'Mon & Wed · Weekly',
+    city: 'Online / Community',
+    summary:
+      'Guided fluency & articulation sessions focused on breaking hesitation, structuring impromptu answers, and building stage presence.',
+    isUpcoming: true,
+    actionLabel: 'Book Slot Allocation',
+    actionUrl: OFFICIAL_LINKS.fluencyCoachingForm,
+  },
+  {
+    id: 'home-evt-bangalore',
+    title: 'Connect Circle: City Chapter Bangalore Meetup',
+    kind: 'announcement',
+    speakerOrHost: 'InteractUp Bengaluru Chapter',
+    roleOrOrg: 'Connect Circle',
+    dateLabel: 'City Chapter',
+    city: 'Bengaluru',
+    summary:
+      'In-person Connect Circle mixer bringing student builders and young professionals together for authentic peer networking and wellness dialogue.',
+    isUpcoming: true,
+    actionLabel: 'Request Invite',
+    actionUrl: OFFICIAL_LINKS.connectCircleForm,
+  },
+  {
+    id: 'home-evt-debates',
+    title: 'Impromptu Debates & Stage Presence Showcase',
+    kind: 'debate',
+    speakerOrHost: 'InteractUp Arena',
+    roleOrOrg: 'Active Competition',
+    dateLabel: 'Active Showcase',
+    city: 'National / Online',
+    summary:
+      'High-energy impromptu speaking and structured debate clash designed to sharpen thinking on your feet and count toward Streak promotions.',
+    isUpcoming: true,
+    actionLabel: 'Apply & Register',
+    actionUrl: OFFICIAL_LINKS.whatsappCommunity,
+  },
+  {
+    id: 'home-evt-bain',
+    title: 'Leader Talk: Strategy, Consulting & Executive Presence',
+    kind: 'leader-talk',
+    speakerOrHost: 'VP, Bain & Company',
+    roleOrOrg: 'Bain & Company',
+    dateLabel: 'Leader Talk Archive',
+    city: 'National Broadcast',
+    summary:
+      'Inside top-tier management consulting problem solving, structured communication, and transitioning from campus to leadership.',
+    isUpcoming: false,
+    actionLabel: 'Join Community',
+    actionUrl: OFFICIAL_LINKS.whatsappCommunity,
+  },
 ];
 
 export const COMMAND_ACTIONS: CommandAction[] = [
