@@ -28,7 +28,7 @@ export function Tabs<T extends string>({
     <div
       role="tablist"
       aria-label={ariaLabel}
-      className={`inline-flex flex-wrap items-center gap-1 rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-muted)] p-1 ${className}`}
+      className={`inline-flex flex-wrap items-center gap-1 rounded-full bg-[var(--bg-well)] p-1 shadow-[inset_0_0_0_1px_var(--border-subtle)] ${className}`}
     >
       {items.map((item) => {
         const isActive = item.id === value;
@@ -39,7 +39,7 @@ export function Tabs<T extends string>({
             type="button"
             aria-selected={isActive}
             onClick={() => onChange(item.id)}
-            className={`relative inline-flex items-center gap-2 rounded-[var(--radius-sm)] px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer sm:text-sm ${
+            className={`relative inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer sm:text-[13px] ${
               isActive
                 ? 'text-[var(--ink-primary)]'
                 : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
@@ -48,8 +48,8 @@ export function Tabs<T extends string>({
             {isActive && (
               <motion.span
                 layoutId={`tab-pill-${layoutGroupId}`}
-                transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                className="absolute inset-0 rounded-[var(--radius-sm)] bg-[var(--bg-surface)] shadow-sm border border-[var(--border-subtle)]"
+                transition={{ duration: 0.28, ease: [0.23, 1, 0.32, 1] }}
+                className="absolute inset-0 rounded-full bg-[var(--bg-muted)] shadow-[inset_0_1px_0_rgba(255,255,255,0.1),inset_0_0_0_1px_var(--border-strong)]"
                 aria-hidden="true"
               />
             )}
