@@ -13,9 +13,9 @@ const TONE_MAP = {
   default:
     'bg-[var(--bg-surface)] text-[var(--ink-primary)] shadow-[var(--shadow-card)]',
   muted:
-    'bg-[var(--bg-well)] text-[var(--ink-primary)] shadow-[inset_0_1px_0_rgba(255,255,255,0.05),inset_0_0_0_1px_var(--border-subtle)]',
+    'bg-[var(--bg-well)] text-[var(--ink-primary)] shadow-[inset_0_1px_0_rgba(245,247,255,0.06),inset_0_0_0_1px_var(--border-subtle)]',
   obsidian:
-    'bg-[#15111c] text-[#f6f4f9] shadow-[var(--shadow-specular)]',
+    'bg-[#0D1222] text-[#F5F7FF] shadow-[var(--shadow-specular)]',
 };
 
 const PAD_MAP = {
@@ -64,7 +64,7 @@ export function Card({
           className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
           style={{
             background:
-              'radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), var(--accent-primary-soft), transparent 72%)',
+              'radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(69, 107, 255, 0.14), transparent 72%)',
           }}
         />
       )}
