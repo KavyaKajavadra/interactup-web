@@ -34,7 +34,7 @@ export function Footer() {
               development, entrepreneurship, competitions, institutional collaborations,
               and community innovation.
             </p>
-            <p className="font-mono-num text-xs font-medium text-[#32D6E9]">
+            <p className="font-mono-num text-xs font-medium text-[var(--accent-cyan)]">
               Connect. Innovate. Lead. Create Impact.
             </p>
             <Badge tone="emerald">100% Free Core Student Initiatives</Badge>
@@ -130,7 +130,7 @@ export function Footer() {
               href={OFFICIAL_LINKS.partnershipWhatsApp}
               variant="secondary"
               size="sm"
-              leftIcon={<MessageCircle className="h-4 w-4 text-[#32D6E9]" />}
+              leftIcon={<MessageCircle className="h-4 w-4 text-[var(--accent-cyan)]" />}
               className="w-full"
             >
               Chat on WhatsApp

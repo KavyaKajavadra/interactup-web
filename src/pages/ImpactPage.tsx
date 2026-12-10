@@ -45,6 +45,7 @@ export function ImpactPage() {
       <section className="border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]">
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
           <SectionHeader
+            as="h1"
             eyebrow="National Impact & Brand Legacy"
             eyebrowTone="indigo"
             title="Verified Community Impact & Governance"
@@ -134,8 +135,8 @@ export function ImpactPage() {
         </div>
       </section>
 
-      {/* National Core Committee (Tenure 2026-2027) Accessible Grid */}
-      <section className="mx-auto max-w-7xl px-4 pt-16 sm:px-6 lg:px-8">
+        {/* National Core Committee (Tenure 2026-2027) Accessible Grid */}
+      <section id="committee" className="mx-auto max-w-7xl px-4 pt-16 scroll-mt-20 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow="Tenure 2026–2027"
           eyebrowTone="indigo"
@@ -158,8 +159,8 @@ export function ImpactPage() {
                 </Badge>
                 <Badge tone="neutral">{president.tenure}</Badge>
               </div>
-              <h3 className="text-2xl font-bold text-white">{president.name}</h3>
-              <p className="text-sm text-slate-300">{president.focusArea}</p>
+              <h3 className="text-2xl font-bold text-[var(--ink-primary)] dark:text-white">{president.name}</h3>
+              <p className="text-sm text-[var(--ink-secondary)] dark:text-slate-300">{president.focusArea}</p>
             </div>
             <Button
               variant="primary"

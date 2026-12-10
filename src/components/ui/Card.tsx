@@ -13,9 +13,9 @@ const TONE_MAP = {
   default:
     'bg-[var(--bg-surface)] text-[var(--ink-primary)] shadow-[var(--shadow-card)]',
   muted:
-    'bg-[var(--bg-well)] text-[var(--ink-primary)] shadow-[inset_0_1px_0_rgba(245,247,255,0.06),inset_0_0_0_1px_var(--border-subtle)]',
+    'bg-[var(--bg-muted)]/75 dark:bg-[var(--bg-well)] text-[var(--ink-primary)] border border-[var(--border-subtle)] shadow-[inset_0_1px_0_rgba(255,255,255,0.65)] dark:shadow-[inset_0_1px_0_rgba(245,247,255,0.06)]',
   obsidian:
-    'bg-[#0D1222] text-[#F5F7FF] shadow-[var(--shadow-specular)]',
+    'bg-[#EEF2FF] text-[var(--ink-primary)] border border-[var(--border-strong)] shadow-[var(--shadow-specular)] dark:border-transparent dark:bg-[#0D1222] dark:text-[#F5F7FF]',
 };
 
 const PAD_MAP = {
@@ -51,7 +51,7 @@ export function Card({
     <div
       ref={cardRef}
       onMouseMove={handleMouseMove}
-      className={`group relative overflow-hidden rounded-[var(--radius-md)] transition-all duration-250 ease-[cubic-bezier(0.23,1,0.32,1)] ${TONE_MAP[tone]} ${PAD_MAP[padding]} ${
+      className={`group relative isolate overflow-hidden rounded-[var(--radius-md)] transition-all duration-250 ease-[cubic-bezier(0.23,1,0.32,1)] ${TONE_MAP[tone]} ${PAD_MAP[padding]} ${
         interactive
           ? 'hover:-translate-y-0.5 hover:shadow-[var(--shadow-elevated)]'
           : ''
@@ -61,14 +61,14 @@ export function Card({
       {(spotlight || interactive) && (
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+          className="pointer-events-none absolute inset-0 -z-10 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
           style={{
             background:
               'radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(69, 107, 255, 0.14), transparent 72%)',
           }}
         />
       )}
-      <div className="relative z-10 h-full">{children}</div>
+      {children}
     </div>
   );
 

@@ -152,7 +152,7 @@ export function useSpeakerBooth(
     if (!ctx) return;
     const { width, height } = canvas;
     ctx.clearRect(0, 0, width, height);
-    ctx.strokeStyle = 'rgba(129, 140, 248, 0.35)';
+    ctx.strokeStyle = 'rgba(69, 107, 255, 0.48)';
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.moveTo(0, height / 2);

@@ -100,6 +100,7 @@ export function PartnersPage() {
       <section className="border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]">
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
           <SectionHeader
+            as="h1"
             eyebrow="B2B & Venture Ecosystem"
             eyebrowTone="emerald"
             title="Brand Partnerships & Startup Launchpad"
@@ -208,10 +209,10 @@ export function PartnersPage() {
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div className="max-w-2xl space-y-2">
               <Badge tone="amber">Startup Launchpad &amp; Co-Founder Portal</Badge>
-              <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
+              <h2 className="text-2xl font-bold tracking-tight text-[var(--ink-primary)] dark:text-white sm:text-3xl">
                 Build, Validate &amp; Pitch With Blueprint Syndicate Partners
               </h2>
-              <p className="text-sm text-slate-300 sm:text-base">
+              <p className="text-sm text-[var(--ink-secondary)] dark:text-slate-300 sm:text-base">
                 Designed for aspiring student entrepreneurs and early-stage builders looking for candid MVP feedback, vetted co-founders, and venture pitch opportunities.
               </p>
             </div>
@@ -230,13 +231,13 @@ export function PartnersPage() {
             {STARTUP_CHECKIN_GUIDELINES.map((item) => (
               <div
                 key={item.id}
-                className="rounded-[var(--radius-md)] border border-slate-800 bg-slate-900/70 p-5 space-y-2"
+                className="space-y-2 rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-white/90 p-5 dark:border-slate-800 dark:bg-slate-900/70"
               >
-                <div className="flex items-center gap-2 text-sm font-bold text-white">
-                  <Briefcase className="h-4 w-4 text-amber-400" />
+                <div className="flex items-center gap-2 text-sm font-bold text-[var(--ink-primary)] dark:text-white">
+                  <Briefcase className="h-4 w-4 text-[var(--accent-amber)] dark:text-amber-400" />
                   <span>{item.title}</span>
                 </div>
-                <p className="text-sm text-slate-300 leading-relaxed">
+                <p className="text-sm leading-relaxed text-[var(--ink-secondary)] dark:text-slate-300">
                   {item.detail}
                 </p>
               </div>

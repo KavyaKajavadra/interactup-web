@@ -51,7 +51,7 @@ export function Modal({
         aria-hidden="true"
       />
       <div
-        className={`relative z-10 w-full ${maxWidthClass} rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-[var(--shadow-elevated)]`}
+        className={`relative z-10 max-h-[90vh] w-full overflow-y-auto ${maxWidthClass} rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-[var(--shadow-elevated)] sm:p-6`}
       >
         <div className="flex items-start justify-between gap-4">
           <div>

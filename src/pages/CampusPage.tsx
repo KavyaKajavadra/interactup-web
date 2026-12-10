@@ -166,6 +166,7 @@ export function CampusPage() {
       <section className="border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]">
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
           <SectionHeader
+            as="h1"
             eyebrow="Campus Connect • New Delhi Edition"
             eyebrowTone="amber"
             title="University Immersion Program"
@@ -340,16 +341,16 @@ export function CampusPage() {
           <Card tone="obsidian" padding="lg" className="space-y-6 lg:col-span-7">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <Badge tone="amber">Transparent Investment Estimator</Badge>
-              <span className="font-mono-num text-xs text-slate-400">
+              <span className="font-mono-num text-xs text-[var(--ink-muted)] dark:text-slate-400">
                 Base: ₹3,000 / student / day
               </span>
             </div>
 
             <div>
-              <h3 className="text-2xl font-bold text-white">
+              <h3 className="text-2xl font-bold text-[var(--ink-primary)] dark:text-white">
                 Cohort Budget Estimator
               </h3>
-              <p className="mt-1 text-sm text-slate-300">
+              <p className="mt-1 text-sm text-[var(--ink-secondary)] dark:text-slate-300">
                 Adjust cohort size and immersion duration to preview an institutional budget estimate starting at ₹1,20,000.
               </p>
             </div>
@@ -357,10 +358,10 @@ export function CampusPage() {
             <div className="space-y-5">
               <div className="space-y-2">
                 <div className="flex items-center justify-between text-sm">
-                  <label htmlFor="cohort-size-slider" className="font-medium text-slate-200">
+                  <label htmlFor="cohort-size-slider" className="font-medium text-[var(--ink-primary)] dark:text-slate-200">
                     Cohort Size (Students)
                   </label>
-                  <span className="font-mono-num font-bold text-amber-400">
+                  <span className="font-mono-num font-bold text-[var(--accent-amber)] dark:text-amber-400">
                     {cohortSize} students
                   </span>
                 </div>
@@ -377,7 +378,7 @@ export function CampusPage() {
                   aria-valuenow={cohortSize}
                   className="w-full accent-indigo-500 cursor-pointer"
                 />
-                <div className="flex justify-between font-mono-num text-[11px] text-slate-400">
+                <div className="flex justify-between font-mono-num text-[11px] text-[var(--ink-muted)] dark:text-slate-400">
                   <span>15</span>
                   <span>60</span>
                   <span>120</span>
@@ -386,10 +387,10 @@ export function CampusPage() {
 
               <div className="space-y-2">
                 <div className="flex items-center justify-between text-sm">
-                  <label htmlFor="duration-days-slider" className="font-medium text-slate-200">
+                  <label htmlFor="duration-days-slider" className="font-medium text-[var(--ink-primary)] dark:text-slate-200">
                     Immersion Duration (Days)
                   </label>
-                  <span className="font-mono-num font-bold text-emerald-400">
+                  <span className="font-mono-num font-bold text-[var(--accent-emerald)] dark:text-emerald-400">
                     {durationDays} {durationDays === 1 ? 'day' : 'days'}
                   </span>
                 </div>
@@ -406,7 +407,7 @@ export function CampusPage() {
                   aria-valuenow={durationDays}
                   className="w-full accent-emerald-500 cursor-pointer"
                 />
-                <div className="flex justify-between font-mono-num text-[11px] text-slate-400">
+                <div className="flex justify-between font-mono-num text-[11px] text-[var(--ink-muted)] dark:text-slate-400">
                   <span>2 days</span>
                   <span>4 days</span>
                   <span>7 days</span>
@@ -414,13 +415,13 @@ export function CampusPage() {
               </div>
             </div>
 
-            <div className="flex flex-col gap-4 rounded-[var(--radius-md)] border border-slate-800 bg-slate-900/70 p-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-col gap-4 rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-white/90 p-4 dark:border-slate-800 dark:bg-slate-900/70 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <p className="text-xs uppercase tracking-wider text-slate-400">
+                <p className="text-xs uppercase tracking-wider text-[var(--ink-muted)] dark:text-slate-400">
                   Estimated Cohort Investment
                 </p>
-                <p className="mt-1 flex items-center gap-1 font-mono-num text-3xl font-extrabold text-white">
-                  <IndianRupee className="h-6 w-6 text-amber-400" />
+                <p className="mt-1 flex items-center gap-1 font-mono-num text-3xl font-extrabold text-[var(--ink-primary)] dark:text-white">
+                  <IndianRupee className="h-6 w-6 text-[var(--accent-amber)] dark:text-amber-400" />
                   <span>{estimatedBudget.toLocaleString('en-IN')}</span>
                 </p>
               </div>

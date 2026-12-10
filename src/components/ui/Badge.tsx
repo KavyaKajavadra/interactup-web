@@ -11,13 +11,13 @@ interface BadgeProps {
 
 const TONE_CLASSES: Record<BadgeTone, string> = {
   indigo:
-    'bg-[var(--accent-primary-soft)] text-[var(--accent-primary)] border-indigo-500/20',
+    'bg-[var(--accent-primary-soft)] text-[var(--accent-primary)] border-[var(--accent-primary)]/25',
   emerald:
-    'bg-[var(--accent-emerald-soft)] text-[var(--accent-emerald)] border-emerald-500/25',
+    'bg-[var(--accent-emerald-soft)] text-[var(--accent-emerald)] border-[var(--accent-emerald)]/25',
   amber:
-    'bg-[var(--accent-amber-soft)] text-[var(--accent-amber)] border-amber-500/25',
+    'bg-[var(--accent-amber-soft)] text-[var(--accent-amber)] border-[var(--accent-amber)]/25',
   coral:
-    'bg-[var(--accent-coral-soft)] text-[var(--accent-coral)] border-red-500/25',
+    'bg-[var(--accent-coral-soft)] text-[var(--accent-coral)] border-[var(--accent-coral)]/25',
   neutral:
     'bg-[var(--bg-muted)] text-[var(--ink-secondary)] border-[var(--border-subtle)]',
 };
@@ -30,7 +30,7 @@ export function Badge({
 }: BadgeProps) {
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium tracking-wide ${TONE_CLASSES[tone]} ${className}`}
+      className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium tracking-wide whitespace-nowrap max-w-full ${TONE_CLASSES[tone]} ${className}`}
     >
       {pulse && (
         <span className="relative flex h-2 w-2" aria-hidden="true">

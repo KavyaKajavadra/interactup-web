@@ -9,6 +9,7 @@ interface SectionHeaderProps {
   description?: string;
   action?: ReactNode;
   align?: 'left' | 'center';
+  as?: 'h1' | 'h2';
   className?: string;
 }
 
@@ -19,9 +20,15 @@ export function SectionHeader({
   description,
   action,
   align = 'left',
+  as = 'h2',
   className = '',
 }: SectionHeaderProps) {
   const isCentered = align === 'center';
+  const HeadingTag = as;
+  const headingClass =
+    as === 'h1'
+      ? 'text-3xl font-extrabold tracking-[-0.03em] leading-[1.08] sm:text-4xl lg:text-5xl'
+      : 'text-3xl font-semibold tracking-[-0.03em] leading-[1.08] sm:text-4xl lg:text-[2.65rem]';
 
   return (
     <div
@@ -33,17 +40,21 @@ export function SectionHeader({
     >
       <div className={isCentered ? 'space-y-3 flex flex-col items-center' : 'max-w-2xl space-y-3'}>
         {eyebrow && <Badge tone={eyebrowTone}>{eyebrow}</Badge>}
-        <h2 className="text-3xl font-semibold tracking-[-0.03em] leading-[1.08] sm:text-4xl lg:text-[2.65rem]">
+        <HeadingTag className={headingClass}>
           <BlurText
             text={title}
             animateBy="words"
             direction="bottom"
-            delay={45}
-            stepDuration={0.28}
-            trigger="view"
+            blur={4}
+            distance={20}
+            delay={18}
+            stepDuration={0.18}
+            threshold={0.01}
+            rootMargin="120px 0px"
+            trigger={as === 'h1' ? 'load' : 'view'}
             className={isCentered ? 'justify-center' : ''}
           />
-        </h2>
+        </HeadingTag>
         {description && (
           <p className="text-sm text-[var(--ink-secondary)] sm:text-base">
             {description}
