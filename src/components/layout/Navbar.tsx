@@ -13,7 +13,7 @@ import {
 } from 'lucide-react';
 import { PRIMARY_NAV_ROUTES } from '@/data/routes';
 import { OFFICIAL_LINKS } from '@/data/ecosystem';
-import { Button } from '@/components/ui';
+import { Button, InteractUpLogo } from '@/components/ui';
 import type { ThemeMode } from '@/hooks/useTheme';
 
 interface NavbarProps {
@@ -77,29 +77,9 @@ export function Navbar({
         <Link
           to="/"
           onClick={() => setMobileOpen(false)}
-          className="flex min-w-0 items-center gap-2 rounded-full py-1 pr-1 transition-opacity hover:opacity-90 sm:gap-2.5 sm:pr-2"
+          className="flex shrink-0 items-center gap-2 rounded-full py-1 pr-1 transition-opacity hover:opacity-90 sm:pr-2"
         >
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#456BFF] to-[#8055FF] shadow-[0_6px_18px_-4px_rgba(69,107,255,0.6)]">
-            <svg viewBox="0 0 64 64" className="h-5 w-5" fill="none" aria-hidden="true">
-              <circle cx="20" cy="20" r="5" fill="#32D6E9" />
-              <circle cx="44" cy="20" r="5" fill="#F5F7FF" />
-              <circle cx="32" cy="44" r="6" fill="#F5F7FF" />
-              <path
-                d="M23.5 23.5L30 39M40.5 23.5L34 39M25 20H39"
-                stroke="#F5F7FF"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-              />
-            </svg>
-          </span>
-          <span className="flex min-w-0 flex-col leading-none">
-            <span className="truncate font-[var(--font-display)] text-[15px] font-bold tracking-[-0.02em] text-[var(--ink-primary)]">
-              InteractUp
-            </span>
-            <span className="truncate font-mono-num text-[9px] font-medium tracking-widest text-[var(--accent-cyan)] uppercase">
-              National Youth Ecosystem
-            </span>
-          </span>
+          <InteractUpLogo variant="compact" subtitle="National Youth Ecosystem" />
         </Link>
 
         {/* Desktop Navigation */}

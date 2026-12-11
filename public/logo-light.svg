@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="14 14 176 176" fill="none" role="img" aria-label="InteractUp">
+  <!-- Gear & Lightbulb Silhouette (Light Mode) -->
+  <g stroke="#0B1021" stroke-linecap="round" stroke-linejoin="round" opacity="0.14">
+    <path d="M 64.75 134.89 L 54.03 144.54 L 44.93 134.44 L 55.65 124.79 A 54 54 0 0 1 46.4 100.8 L 32 100.8 L 32 87.2 L 46.4 87.2 A 54 54 0 0 1 57.31 60.93 L 47.11 50.73 L 56.73 41.11 L 66.93 51.31 A 54 54 0 0 1 93.2 40.4 L 93.2 26 L 106.8 26 L 106.8 40.4 A 54 54 0 0 1 133.07 51.31 L 143.27 41.11 L 152.89 50.73 L 142.69 60.93 A 54 54 0 0 1 153.6 87.2 L 168 87.2 L 168 100.8 L 153.6 100.8 A 54 54 0 0 1 144.35 124.79 L 155.07 134.44 L 145.97 144.54 L 135.25 134.89 C 127 142.5 122 152 120 164 Q 120 171 112 171 C 112 183 88 183 88 171 Q 80 171 80 164 C 78 152 73 142.5 64.75 134.89 Z" stroke-width="6" />
+    <path d="M 82 158 C 79 144, 60 124, 60 94 A 40 40 0 1 1 140 94 C 140 124, 121 144, 118 158" stroke-width="4.5" />
+    <path d="M 83 163 H 117" stroke-width="4" />
+    <circle cx="100" cy="96" r="10.5" stroke-width="4.5" />
+    <path d="M 94.5 105 V 150 M 105.5 105 V 150" stroke-width="4.2" />
+  </g>
+
+  <!-- Overlapping Speech Bubbles -->
+  <g transform="translate(0, -4)">
+    <path d="M 127.3 118.2 A 27 21.5 0 1 1 135.1 112.3 Q 137 118.5 141.5 123.5 Q 133 121.5 127.3 118.2 Z" fill="#FFFFFF" stroke="#0B1021" stroke-width="3.8" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M 65.2 99.2 A 29 23 0 1 1 73.5 105.2 Q 67 110 58 111.5 Q 63.5 105.5 65.2 99.2 Z" fill="#FFFFFF" stroke="#0B1021" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+    <circle cx="77" cy="86" r="3.4" fill="#0B1021" />
+    <circle cx="89" cy="86" r="3.4" fill="#0B1021" />
+    <circle cx="101" cy="86" r="3.4" fill="#0B1021" />
+  </g>
+
+  <!-- Podium-I + Wordmark -->
+  <g transform="translate(21, 108) scale(0.95)">
+    <circle cx="7.5" cy="5.5" r="2.6" fill="#0B1021" />
+    <path d="M 9.2 7.2 L 13.8 13.2" stroke="#0B1021" stroke-width="2.1" stroke-linecap="round" />
+    <path d="M 2 14 H 26 L 21.5 22.5 H 6.5 Z" fill="#0B1021" />
+    <rect x="11" y="24.5" width="6" height="19" fill="#0B1021" />
+    <rect x="6" y="42.5" width="16" height="3" rx="0.5" fill="#0B1021" />
+    <rect x="3.5" y="45.5" width="21" height="3.5" rx="0.5" fill="#0B1021" />
+  </g>
+  <text x="45" y="153" fill="#0B1021" stroke="#FFFFFF" stroke-width="3.5" paint-order="stroke fill" stroke-linejoin="round" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="700" font-size="30" letter-spacing="-0.75">
+    nteractUP
+  </text>
+</svg>
