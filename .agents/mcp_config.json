@@ -3,6 +3,10 @@
     "shadcn": {
       "command": "npx",
       "args": ["shadcn@latest", "mcp"]
+    },
+    "motionsites": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "https://studio.motionsites.ai/api/mcp"]
     }
   }
 }
