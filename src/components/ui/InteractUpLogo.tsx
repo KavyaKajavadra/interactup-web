@@ -150,15 +150,15 @@ export const InteractUpLogo: React.FC<InteractUpLogoProps> = ({
   if (variant === 'full') {
     return (
       <svg
-        viewBox="14 14 176 176"
-        className={className || 'h-32 w-32 shrink-0'}
+        viewBox="6 14 196 176"
+        className={className || 'h-32 w-36 shrink-0'}
         role="img"
         aria-label={label}
       >
         <EmblemLayers surfaceFill={surfaceFill} bubbleOffsetY={-4} />
 
         {/* Podium-with-microphone "I" + italic serif "nteractUP" stacked across lower third */}
-        <g transform="translate(21, 108) scale(0.95)">
+        <g transform="translate(20, 112) scale(0.86)">
           <circle cx="7.5" cy="5.5" r="2.6" fill="var(--ink-primary)" />
           <path
             d="M 9.2 7.2 L 13.8 13.2"
@@ -173,18 +173,18 @@ export const InteractUpLogo: React.FC<InteractUpLogoProps> = ({
         </g>
 
         <text
-          x="45"
-          y="153"
+          x="42"
+          y="152"
           fill="var(--ink-primary)"
           stroke={surfaceFill}
-          strokeWidth="3.5"
+          strokeWidth="3.2"
           paintOrder="stroke fill"
           strokeLinejoin="round"
           style={{
             fontFamily: '"Georgia", "Times New Roman", var(--font-serif-accent), serif',
             fontStyle: 'italic',
             fontWeight: 700,
-            fontSize: '30px',
+            fontSize: '26px',
             letterSpacing: '-0.025em',
           }}
         >
