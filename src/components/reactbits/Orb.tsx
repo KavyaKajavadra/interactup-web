@@ -158,7 +158,6 @@ vec4 draw(vec2 uv) {
   float v3 = body;
 
   vec3 colBase = mix(uColor1, uColor2, cl);
-  float fadeAmount = mix(1.0, 0.1, bgLuminance);
 
   float echoD = abs(len - r0 - uEcho.x);
   float echo = light1(1.0, 60.0, echoD) * smoothstep(0.12, 0.0, echoD) * uEcho.y;
@@ -166,15 +165,15 @@ vec4 draw(vec2 uv) {
   vec3 darkCol = mix(uColor3, colBase, v0);
   darkCol = (darkCol + v1) * v2 * v3 * (1.0 + uAwake + near * 0.35) + mix(colBase, vec3(1.0), 0.25) * heat * (0.28 + near * 0.3);
   darkCol = clamp(darkCol + colBase * (bloom * 0.1 + echo), 0.0, 1.0);
+  float darkAlpha = max(max(darkCol.r, darkCol.g), darkCol.b);
 
-  vec3 lightCol = (colBase + v1) * mix(1.0, v2 * v3, fadeAmount);
-  lightCol = mix(uBackground, lightCol, clamp(v0 + echo, 0.0, 1.0));
-  lightCol = mix(lightCol, colBase, clamp(v0, 0.0, 1.0) * clamp(near * 0.4 + uAwake, 0.0, 0.6));
-  lightCol = clamp(mix(lightCol, vec3(1.0), clamp(v1 * 0.35, 0.0, 0.6)), 0.0, 1.0);
+  vec3 lightCol = clamp(mix(colBase * 0.92, uColor3 * 0.85, heat * 0.35) + colBase * (v1 * 0.18 + near * 0.2), 0.0, 1.0);
+  float lightAlpha = clamp((v0 * 0.88 + bloom * 0.35 + echo + heat * 0.4) * body, 0.0, 0.92);
 
-  vec3 finalCol = mix(darkCol, lightCol, bgLuminance);
-  float alpha = max(max(finalCol.r, finalCol.g), finalCol.b);
-  return vec4(finalCol / (alpha + 1e-5), alpha);
+  float lightBranch = step(0.5, bgLuminance);
+  vec3 finalRgb = mix(darkCol / (darkAlpha + 1e-5), lightCol, lightBranch);
+  float finalAlpha = mix(darkAlpha, lightAlpha, lightBranch);
+  return vec4(finalRgb, finalAlpha);
 }
 
 vec2 toPlane(vec2 p, out float hit) {
@@ -207,7 +206,9 @@ void main() {
   vec4 col = draw(uv);
   float dither = (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - 0.5) / 255.0;
   float alpha = clamp(col.a * hit * uReveal * uOpacity + dither, 0.0, 1.0);
-  outColor = vec4(col.rgb * alpha * alpha, alpha);
+  float bgLum = dot(uBackground, vec3(0.299, 0.587, 0.114));
+  vec3 premul = mix(col.rgb * alpha * alpha, col.rgb * alpha, step(0.5, bgLum));
+  outColor = vec4(premul, alpha);
 }`;
 
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));

@@ -1,120 +1,181 @@
 import { useMemo, useState, type FormEvent } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import {
   ArrowDown,
   ArrowRight,
   ArrowUpRight,
-  Award,
-  BookOpen,
   Building2,
-  Calendar,
+  CheckCircle2,
   Compass,
   Flame,
-  Globe2,
   Handshake,
-  Lightbulb,
   MessageCircle,
   Mic,
-  Network,
   Rocket,
   Search,
-  Sparkles,
-  Trophy,
-  Users,
 } from 'lucide-react';
 import Aurora from '@/components/reactbits/Aurora';
-import Orb from '@/components/reactbits/Orb';
 import Particles from '@/components/reactbits/Particles';
 import BlurText from '@/components/reactbits/BlurText';
 import GradientText from '@/components/reactbits/GradientText';
 import CountUp from '@/components/reactbits/CountUp';
 import AnimatedContent from '@/components/reactbits/AnimatedContent';
-import SpotlightCard from '@/components/reactbits/SpotlightCard';
-import BorderGlow from '@/components/reactbits/BorderGlow';
-import { Badge, Button, Card, SectionHeader, Tabs, type TabOption } from '@/components/ui';
-import { FEATURED_SHOWCASES, OFFICIAL_LINKS } from '@/data/ecosystem';
+import GlareHover from '@/components/reactbits/GlareHover';
+import LogoLoop, { type LogoItem } from '@/components/reactbits/LogoLoop';
+import Magnet from '@/components/reactbits/Magnet';
+import RotatingText from '@/components/reactbits/RotatingText';
+import { Button, InteractUpLogo, Tabs, type TabOption } from '@/components/ui';
+import {
+  AUDIENCE_PATHWAYS,
+  FEATURED_SHOWCASES,
+  OFFICIAL_LINKS,
+} from '@/data/ecosystem';
 import { INITIATIVES } from '@/data/initiatives';
 import { useTheme } from '@/hooks/useTheme';
 import { IndiaNetworkMap } from '@/components/home/IndiaNetworkMap';
 import { EcosystemAtlas } from '@/components/home/EcosystemAtlas';
-import type { InitiativeCategory, RoutePath } from '@/types';
+import type { AudienceId, InitiativeCategory, RoutePath } from '@/types';
 
-const ECOSYSTEM_PILLARS: {
+interface PillarItem {
+  num: string;
   id: string;
   title: string;
   desc: string;
-  icon: typeof Users;
   route: RoutePath;
   tag: string;
-}[] = [
+}
+
+const ECOSYSTEM_PILLARS: PillarItem[] = [
   {
+    num: '01',
     id: 'leadership',
-    title: 'Leadership & Development',
-    desc: 'National Core Committee governance (2026–2027), executive alum guild, and NGO leadership tracks.',
-    icon: Award,
+    title: 'Leadership & Governance',
+    desc: '2026–2027 National Core Committee governance, executive alum guild, and structured NGO leadership tracks.',
     route: '/impact',
     tag: 'Governance',
   },
   {
+    num: '02',
     id: 'entrepreneurship',
-    title: 'Entrepreneurship',
-    desc: 'Startup Launchpad for MVP validation, co-founder matchmaking, and Blueprint Syndicate pitch decks.',
-    icon: Rocket,
+    title: 'Startup Launchpad & Syndicate',
+    desc: 'MVP testing, co-founder discovery, and Blueprint Syndicate venture pitch decks reviewed by operators.',
     route: '/partners',
     tag: 'Ventures',
   },
   {
+    num: '03',
     id: 'innovation',
-    title: 'Innovation',
-    desc: '10 Mind Games experiential arenas—Build Under Pressure, The Market Pulse, and Digital & Tech Sprint.',
-    icon: Lightbulb,
+    title: '10 Mind Games & Innovation',
+    desc: 'Experiential problem-solving arenas including Build Under Pressure, The Market Pulse, and Digital & Tech Sprint.',
     route: '/campus',
     tag: 'Simulations',
   },
   {
+    num: '04',
     id: 'networking',
-    title: 'Networking',
-    desc: 'Connect Circle mixers, Bengaluru city chapter meetups, and MBA / Non-MBA Professionals tracks.',
-    icon: Network,
+    title: 'Connect Circle & Pro Tracks',
+    desc: 'Bengaluru city chapter meetups, Connect Circle mixers, and dedicated MBA / Non-MBA Professionals cohorts.',
     route: '/opportunities',
     tag: 'Peer Circles',
   },
   {
+    num: '05',
     id: 'competitions',
-    title: 'Competitions',
-    desc: 'Impromptu Debates, Soft Skills Casing Challenges, Mock Press, and JAM 2.0 speaking clashes.',
-    icon: Trophy,
+    title: 'Competitions & Debates',
+    desc: 'Live Impromptu Debates, Soft Skills Casing Challenges, Mock Press interviews, and JAM 2.0 clashes.',
     route: '/events',
     tag: 'Live Arena',
   },
   {
+    num: '06',
     id: 'summits',
-    title: 'Youth Summits & Immersion',
-    desc: 'New Delhi University Immersion cohorts (2–7+ days) uniting institutional learning and exposure.',
-    icon: Globe2,
+    title: 'University Immersion',
+    desc: 'Modular 2–7+ day New Delhi institutional cohorts uniting campus workshops, corporate exposure, and dialogue.',
     route: '/campus',
     tag: 'Institutional',
   },
   {
+    num: '07',
     id: 'community',
-    title: 'Community Initiatives',
-    desc: 'Invite-only 6–7 peer Mind Nutrients pods and Weirdo Theatre Collective for creative expression.',
-    icon: Users,
+    title: 'Mind Nutrients & Theatre',
+    desc: 'Invite-only 6–7 peer intellectual hubs and Weirdo Theatre Collective for authentic creative confidence.',
     route: '/opportunities',
     tag: 'Culture',
   },
   {
+    num: '08',
     id: 'skills',
-    title: 'Learning & Skill Development',
-    desc: "30-Second Speaker Booth, Mrs. Shukla's Mon/Wed Fluency Chapters, and Bronze 2 → Gold 1 Streak Ladder.",
-    icon: BookOpen,
+    title: 'Fluency & Speaker Booth',
+    desc: "30-Second Speaker Booth mic diagnostics, Mrs. Shukla's Mon/Wed Chapters, and Bronze 2 → Gold 1 Streak Ladder.",
     route: '/passport',
     tag: 'Skill Lab',
   },
 ];
 
+type HeroStageId = 'booth' | 'fluency' | 'syndicate';
+
+const HERO_STAGES: {
+  id: HeroStageId;
+  tabLabel: string;
+  eyebrow: string;
+  title: string;
+  summary: string;
+  route: RoutePath;
+  ctaLabel: string;
+  metrics: { label: string; value: string }[];
+  waveBars: number[];
+}[] = [
+  {
+    id: 'booth',
+    tabLabel: '01 · Speaker Booth',
+    eyebrow: 'Live Mic & Pace Diagnostics',
+    title: '30-Second Speaker Booth',
+    summary:
+      'Practice impromptu speaking directly in the browser with Web Audio waveform analysis, speaking-pace telemetry, and timed fallback rehearsals.',
+    route: '/passport',
+    ctaLabel: 'Open Speaker Lab',
+    metrics: [
+      { label: 'Target Cadence', value: '115–155 WPM' },
+      { label: 'Session Cost', value: '100% Free' },
+      { label: 'Progression', value: 'Bronze 2 → Gold 1' },
+    ],
+    waveBars: [28, 52, 74, 44, 88, 66, 95, 58, 82, 46, 70, 38, 64, 84, 48, 34],
+  },
+  {
+    id: 'fluency',
+    tabLabel: '02 · Fluency Club',
+    eyebrow: "Mrs. Shukla's Weekly Practice",
+    title: 'Mon & Wed Fluency Chapters',
+    summary:
+      'Guided verbal fluency rooms focused on removing hesitation, structuring impromptu answers, and building stage stamina with supportive peers.',
+    route: '/opportunities',
+    ctaLabel: 'Find Your Circle',
+    metrics: [
+      { label: 'Schedule', value: 'Every Mon & Wed' },
+      { label: 'Confidence Gain', value: '98% Reported' },
+      { label: 'Entry Fee', value: 'Zero Cost' },
+    ],
+    waveBars: [40, 62, 48, 72, 56, 80, 68, 54, 76, 62, 84, 52, 46, 68, 58, 42],
+  },
+  {
+    id: 'syndicate',
+    tabLabel: '03 · Launchpad',
+    eyebrow: 'Ventures & Operator Talks',
+    title: 'Startup Launchpad & Syndicate',
+    summary:
+      'Validate early-stage ideas, match co-founders across campuses, and pitch via Blueprint Syndicate alongside industry Leader Talks.',
+    route: '/partners',
+    ctaLabel: 'Explore Launchpad',
+    metrics: [
+      { label: 'Guest Orgs', value: 'Bain · Paytm · Volvo' },
+      { label: 'Active Chapters', value: '45+ Nationwide' },
+      { label: 'Peer Network', value: '5,000+ Builders' },
+    ],
+    waveBars: [34, 46, 60, 86, 52, 74, 62, 92, 70, 54, 78, 88, 60, 48, 72, 44],
+  },
+];
+
 type OppFilter = 'all' | InitiativeCategory;
-type AmbitionKey = 'A' | 'B' | 'C' | 'D';
 
 const OPP_TABS: TabOption<OppFilter>[] = [
   { id: 'all', label: 'All Tracks' },
@@ -125,123 +186,121 @@ const OPP_TABS: TabOption<OppFilter>[] = [
   { id: 'immersion', label: 'Campus' },
 ];
 
-const UPGRADED_EXPERIENCES: {
+const VERIFIED_COUNTERS = [
+  { to: 5000, suffix: '+', label: 'Active Builders' },
+  { to: 14, suffix: '+', label: 'Free Initiatives' },
+  { to: 45, suffix: '+', label: 'Chapters Nationally' },
+  { to: 120, suffix: '+', label: 'Live Showcases' },
+  { to: 15000, suffix: '+', label: 'Peer Connections' },
+  { to: 98, suffix: '%', label: 'Anxiety Reduction' },
+];
+
+const PARTNER_LOOP_ITEMS: LogoItem[] = [
+  {
+    node: (
+      <span className="inline-flex items-center gap-2 font-mono-num text-xs font-medium tracking-wider text-[var(--ink-secondary)] uppercase">
+        <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-cyan)]" aria-hidden="true" />
+        Bain &amp; Company (VP Guest)
+      </span>
+    ),
+    ariaLabel: 'Bain and Company VP Leader Talk Guest',
+  },
+  {
+    node: (
+      <span className="inline-flex items-center gap-2 font-mono-num text-xs font-medium tracking-wider text-[var(--ink-secondary)] uppercase">
+        <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-primary)]" aria-hidden="true" />
+        Paytm (VP Guest)
+      </span>
+    ),
+    ariaLabel: 'Paytm VP Leader Talk Guest',
+  },
+  {
+    node: (
+      <span className="inline-flex items-center gap-2 font-mono-num text-xs font-medium tracking-wider text-[var(--ink-secondary)] uppercase">
+        <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-violet)]" aria-hidden="true" />
+        Volvo India (HR Lead)
+      </span>
+    ),
+    ariaLabel: 'Volvo India HR Lead Guest',
+  },
+  {
+    node: (
+      <span className="inline-flex items-center gap-2 font-mono-num text-xs font-medium tracking-wider text-[var(--ink-secondary)] uppercase">
+        <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-cyan)]" aria-hidden="true" />
+        Blueprint Syndicate
+      </span>
+    ),
+    ariaLabel: 'Blueprint Syndicate Startup Pitch Track',
+  },
+  {
+    node: (
+      <span className="inline-flex items-center gap-2 font-mono-num text-xs font-medium tracking-wider text-[var(--ink-secondary)] uppercase">
+        <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-primary)]" aria-hidden="true" />
+        New Delhi Immersion
+      </span>
+    ),
+    ariaLabel: 'New Delhi University Immersion Hub',
+  },
+  {
+    node: (
+      <span className="inline-flex items-center gap-2 font-mono-num text-xs font-medium tracking-wider text-[var(--ink-secondary)] uppercase">
+        <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-violet)]" aria-hidden="true" />
+        Bengaluru City Chapter
+      </span>
+    ),
+    ariaLabel: 'Bengaluru City Chapter',
+  },
+  {
+    node: (
+      <span className="inline-flex items-center gap-2 font-mono-num text-xs font-medium tracking-wider text-[var(--ink-secondary)] uppercase">
+        <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-cyan)]" aria-hidden="true" />
+        30-Second Speaker Booth
+      </span>
+    ),
+    ariaLabel: '30-Second Speaker Booth',
+  },
+  {
+    node: (
+      <span className="inline-flex items-center gap-2 font-mono-num text-xs font-medium tracking-wider text-[var(--ink-secondary)] uppercase">
+        <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-primary)]" aria-hidden="true" />
+        10 Mind Games Arena
+      </span>
+    ),
+    ariaLabel: '10 Mind Games Arena',
+  },
+];
+
+const SIGNATURE_TOOLS: {
+  num: string;
   title: string;
-  desc: string;
+  detail: string;
   route: RoutePath;
-  badge: string;
+  cta: string;
   icon: typeof Mic;
 }[] = [
   {
+    num: 'Lab 01',
     title: '30-Second Speaker Booth',
-    desc: 'Real microphone waveform & speech pace diagnostics with timed practice fallback.',
+    detail: 'Live Web Audio mic waveform & pace feedback inside Growth Passport.',
     route: '/passport',
-    badge: 'Live Lab',
+    cta: 'Launch Mic Lab',
     icon: Mic,
   },
   {
-    title: 'Interactive Streak Simulator',
-    desc: 'Track Bronze 2 → Gold 1 progression & generate LinkedIn proof-of-work posts.',
+    num: 'Lab 02',
+    title: 'Certificate Streak Ladder',
+    detail: 'Track Bronze 2 → Gold 1 progression and export LinkedIn proof-of-work.',
     route: '/passport',
-    badge: 'Portfolio',
+    cta: 'View Passport',
     icon: Flame,
   },
   {
-    title: 'Find Your Circle',
-    desc: '3-step smart matchmaker pairing students with verified peer initiatives.',
+    num: 'Lab 03',
+    title: 'Find Your Circle Matchmaker',
+    detail: '3-question interactive pairing across fluency, debate, and venture circles.',
     route: '/opportunities',
-    badge: 'Matchmaker',
+    cta: 'Start Matchmaker',
     icon: Compass,
-  },
-  {
-    title: 'Startup Launchpad',
-    desc: 'MVP testing, co-founder discovery & Blueprint Syndicate pitch submissions.',
-    route: '/partners',
-    badge: 'Ventures',
-    icon: Rocket,
-  },
-  {
-    title: 'Community Live Archive',
-    desc: 'Leader Talks, Mock Press, JAM 2.0 clashes & active city chapter updates.',
-    route: '/events',
-    badge: 'Events',
-    icon: Calendar,
-  },
-  {
-    title: 'National Impact & Committee',
-    desc: 'Verified reach metrics, 2026–2027 Core Committee directory & NGO privileges.',
-    route: '/impact',
-    badge: 'Governance',
-    icon: Award,
-  },
-];
-
-const VERIFIED_COUNTERS = [
-  { to: 5000, suffix: '+', label: 'Active Student Builders', detail: 'Learning & growing together' },
-  { to: 14, suffix: '+', label: 'Active Initiatives', detail: '100% free core programs' },
-  { to: 45, suffix: '+', label: 'Chapters Nationally', detail: 'Campus & city ecosystems' },
-  { to: 120, suffix: '+', label: 'Live Showcases', detail: 'Debates, talks & sprints' },
-  { to: 15000, suffix: '+', label: 'Peer Connections', detail: 'Organic collaborations' },
-  { to: 98, suffix: '%', label: 'Anxiety Reduction', detail: 'Reported confidence gain' },
-];
-
-interface AmbitionCardMeta {
-  key: AmbitionKey;
-  eyebrow: string;
-  shortLabel: string;
-  title: string;
-  desc: string;
-  ctaLabel: string;
-  to?: RoutePath;
-  href?: string;
-  accentClass: string;
-  variant: 'primary' | 'secondary' | 'emerald';
-}
-
-const AMBITION_CARDS: AmbitionCardMeta[] = [
-  {
-    key: 'A',
-    eyebrow: 'A · For Students',
-    shortLabel: 'A · Students',
-    title: 'Build confidence & verifiable skills',
-    desc: 'Discover opportunities, participate in competitions, develop leadership skills and connect with communities.',
-    ctaLabel: 'Explore Opportunities',
-    to: '/opportunities',
-    accentClass: 'text-[var(--accent-primary)]',
-    variant: 'primary',
-  },
-  {
-    key: 'B',
-    eyebrow: 'B · For Colleges',
-    shortLabel: 'B · Colleges',
-    title: 'Institutional immersion & chapters',
-    desc: 'Explore collaborations, campus initiatives, student development programs and institutional partnerships.',
-    ctaLabel: 'Partner With Us',
-    to: '/campus',
-    accentClass: 'text-[var(--accent-cyan)]',
-    variant: 'secondary',
-  },
-  {
-    key: 'C',
-    eyebrow: 'C · For Companies',
-    shortLabel: 'C · Companies',
-    title: 'Sponsor challenges & mentor talent',
-    desc: 'Explore sponsorship opportunities, brand collaborations, talent networks and strategic partnerships.',
-    ctaLabel: 'Collaborate With Us',
-    to: '/partners',
-    accentClass: 'text-[var(--accent-violet)]',
-    variant: 'secondary',
-  },
-  {
-    key: 'D',
-    eyebrow: 'D · For Communities',
-    shortLabel: 'D · Communities',
-    title: 'Contribute, host & co-create',
-    desc: 'Discover networking, events, initiatives and ways to contribute across local chapters and NGO leadership.',
-    ctaLabel: 'Join the Community',
-    href: OFFICIAL_LINKS.whatsappCommunity,
-    accentClass: 'text-[var(--accent-amber)]',
-    variant: 'emerald',
   },
 ];
 
@@ -250,9 +309,26 @@ export function HomePage() {
   const isLight = theme === 'light';
   const navigate = useNavigate();
 
+  const [heroStageId, setHeroStageId] = useState<HeroStageId>('booth');
+  const [activePillarId, setActivePillarId] = useState<string>('leadership');
   const [oppFilter, setOppFilter] = useState<OppFilter>('all');
   const [oppQuery, setOppQuery] = useState('');
-  const [selectedAmbition, setSelectedAmbition] = useState<AmbitionKey>('A');
+  const [selectedAudience, setSelectedAudience] = useState<AudienceId>('students');
+
+  const activeStage = useMemo(
+    () => HERO_STAGES.find((s) => s.id === heroStageId) ?? HERO_STAGES[0],
+    [heroStageId],
+  );
+
+  const activePillar = useMemo(
+    () => ECOSYSTEM_PILLARS.find((p) => p.id === activePillarId) ?? ECOSYSTEM_PILLARS[0],
+    [activePillarId],
+  );
+
+  const activePathway = useMemo(
+    () => AUDIENCE_PATHWAYS.find((a) => a.id === selectedAudience) ?? AUDIENCE_PATHWAYS[0],
+    [selectedAudience],
+  );
 
   const filteredInitiatives = useMemo(() => {
     const q = oppQuery.trim().toLowerCase();
@@ -286,60 +362,55 @@ export function HomePage() {
   return (
     <div className="bg-[var(--bg-canvas)] text-[var(--ink-primary)]">
       {/* ====================================================================
-          1. CINEMATIC HERO SECTION
+          1. EDITORIAL HERO + INTERACTIVE LIVE STAGE CONSOLE
       ==================================================================== */}
-      <section className="relative flex min-h-[calc(100vh-4rem)] flex-col justify-between overflow-hidden border-b border-[var(--border-subtle)] bg-gradient-to-b from-[#eef2ff] via-[#f4f6fc] to-[#ffffff] text-[var(--ink-primary)] dark:bg-none dark:bg-[#080B16] dark:text-[#F5F7FF]">
-        {/* Interactive React Bits Particle Network */}
-        <div className="pointer-events-none absolute inset-0 opacity-55 dark:opacity-75">
+      <section className="relative flex min-h-[calc(100vh-4rem)] flex-col justify-between overflow-hidden bg-gradient-to-b from-[#eef2ff] via-[#f4f6fc] to-[#ffffff] text-[var(--ink-primary)] dark:bg-none dark:bg-[#080B16] dark:text-[#F5F7FF]">
+        {/* Atmospheric Particle Constellation */}
+        <div className="pointer-events-none absolute inset-0 opacity-85 dark:opacity-70">
           <Particles
-            particleCount={90}
+            particleCount={76}
             particleSpread={9}
-            speed={0.14}
-            lightMode={isLight}
+            speed={0.12}
+            lightMode={false}
             particleColors={
               isLight
-                ? ['#3659F5', '#6D3DF2', '#0E7490', '#333E5E']
+                ? ['#2546EB', '#6D3DF2', '#0E7490', '#1E3A8A']
                 : ['#456BFF', '#8055FF', '#32D6E9', '#F5F7FF']
             }
             moveParticlesOnHover
-            particleHoverFactor={1.1}
-            alphaParticles
-            particleBaseSize={95}
+            particleHoverFactor={0.95}
+            alphaParticles={!isLight}
+            particleBaseSize={isLight ? 105 : 85}
+            glow={isLight ? 0.85 : 0.65}
             connections
-            connectionDistance={125}
+            connectionDistance={isLight ? 135 : 120}
             hoverEffect="parallax"
           />
         </div>
 
-        {/* Soft Ambient Gradient Glows */}
+        {/* Soft Directional Studio Lighting */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-36 left-1/4 h-[420px] w-[520px] rounded-full bg-[#456BFF]/14 blur-[130px] dark:bg-[#456BFF]/20"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute bottom-0 right-1/6 h-[380px] w-[480px] rounded-full bg-[#8055FF]/14 blur-[130px] dark:bg-[#8055FF]/20"
+          className="pointer-events-none absolute -top-40 left-1/4 h-[420px] w-[520px] rounded-full bg-[#456BFF]/12 blur-[140px] dark:bg-[#456BFF]/18"
         />
 
-        <div className="relative z-10 mx-auto my-auto grid w-full max-w-7xl gap-10 px-4 py-12 sm:px-6 lg:grid-cols-12 lg:items-center lg:px-8 lg:py-20">
-          {/* Editorial Copy Column */}
+        <div className="relative z-10 mx-auto my-auto grid w-full max-w-7xl items-center gap-12 px-4 py-12 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8 lg:py-20">
+          {/* Left Editorial Column */}
           <div className="space-y-6 lg:col-span-7">
-            <div className="flex flex-wrap items-center gap-2.5">
-              <Badge tone="emerald" pulse>
-                Registered National Youth NGO
-              </Badge>
-              <span className="font-mono-num text-xs font-medium tracking-wider text-[var(--accent-cyan)] uppercase">
-                Beyond Connections. Into Possibilities.
-              </span>
+            <div className="flex items-center gap-2.5 font-mono-num text-[11px] font-medium tracking-[0.14em] text-[var(--ink-secondary)] uppercase dark:text-[#A3AAC0]">
+              <span className="h-2 w-2 rounded-full bg-emerald-500" aria-hidden="true" />
+              <span>Registered National Youth NGO</span>
+              <span aria-hidden="true" className="text-[var(--ink-muted)]">/</span>
+              <span className="text-[var(--accent-cyan)]">45+ Chapters</span>
             </div>
 
-            <h1 className="text-4xl font-bold tracking-[-0.035em] leading-[1.03] text-[var(--ink-primary)] dark:text-[#F5F7FF] sm:text-6xl lg:text-[4.25rem]">
+            <h1 className="text-4xl font-bold tracking-[-0.04em] leading-[1.01] text-[var(--ink-primary)] dark:text-[#F5F7FF] sm:text-6xl lg:text-[4.35rem]">
               <BlurText
                 text="A Generation That Doesn't Wait"
                 animateBy="words"
                 direction="bottom"
                 blur={4}
-                delay={30}
+                delay={28}
                 stepDuration={0.2}
                 trigger="load"
                 className="text-[var(--ink-primary)] dark:text-[#F5F7FF]"
@@ -358,25 +429,30 @@ export function HomePage() {
             </h1>
 
             <p className="max-w-xl text-base leading-relaxed text-[var(--ink-secondary)] dark:text-[#A3AAC0] sm:text-lg">
-              Connecting ambitious minds with opportunities, experiences and people shaping tomorrow.
-              InteractUp unites students, colleges, companies, and innovators in one national youth ecosystem.
+              Beyond connections, into possibilities. InteractUp connects students, colleges,
+              founders, and industry operators through 100% free speaking stages, campus
+              immersion, and peer leadership circles.
             </p>
 
-            <p className="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-white/90 px-4 py-1.5 font-mono-num text-xs font-medium text-[var(--ink-primary)] shadow-xs dark:border-[#456BFF]/30 dark:bg-[#0D1222]/85 dark:text-[#F5F7FF]">
-              <Sparkles className="h-3.5 w-3.5 text-[var(--accent-cyan)]" />
-              Connect. Innovate. Lead. Create Impact.
-            </p>
-
-            <div className="flex flex-wrap items-center gap-3.5 pt-2">
-              <Button
-                href="#india-map"
-                target="_self"
-                variant="primary"
-                size="lg"
-                rightIcon={<ArrowRight className="h-4.5 w-4.5" />}
-              >
-                Explore InteractUp
-              </Button>
+            <div className="flex flex-wrap items-center gap-3.5 pt-1">
+              <Magnet padding={44} magnetStrength={0.32} maxOffset={9}>
+                <div className="group/cta relative inline-block">
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-3 -bottom-1.5 h-3.5 rounded-full bg-gradient-to-r from-[#456BFF] via-[#32D6E9] to-[#8055FF] opacity-65 blur-[10px] transition-all duration-300 group-hover/cta:-bottom-2 group-hover/cta:opacity-95 group-hover/cta:blur-[13px]"
+                  />
+                  <Button
+                    href="#ecosystem"
+                    target="_self"
+                    variant="primary"
+                    size="lg"
+                    rightIcon={<ArrowRight className="h-4.5 w-4.5" />}
+                    className="relative"
+                  >
+                    Explore InteractUp
+                  </Button>
+                </div>
+              </Magnet>
               <Button
                 to="/opportunities"
                 variant="outline"
@@ -386,156 +462,383 @@ export function HomePage() {
                 Become a Member
               </Button>
             </div>
+
+            <div className="flex flex-wrap items-center gap-2 border-t border-[var(--border-subtle)] pt-5 font-mono-num text-xs tracking-wider text-[var(--ink-muted)] uppercase">
+              <span>Beyond Connections. Into</span>
+              <RotatingText
+                texts={['Possibilities.', 'Leadership.', 'Ventures.', 'Impact.']}
+                effect="slide"
+                rotationInterval={2600}
+                staggerDuration={0.02}
+                mainClassName="font-semibold text-[var(--accent-cyan)]"
+              />
+            </div>
           </div>
 
-          {/* Interactive 3D Visual Experience (React Bits Orb) */}
-          <div className="relative flex flex-col items-center justify-center lg:col-span-5">
-            <div className="relative h-[280px] w-[280px] sm:h-[390px] sm:w-[390px]">
-              <Orb
-                colors={['#456BFF', '#8055FF', '#32D6E9']}
-                backgroundColor={isLight ? '#f4f6fc' : '#080B16'}
-                size={1.08}
-                glow={0.95}
-                wobble={0.32}
-                highlight={0.75}
-                hoverIntensity={0.45}
-                followCursor
-                clickPulse
-                className="h-full w-full"
-              />
-              {/* Subtle Overlaid Youth Ecosystem Telemetry Ring */}
-              <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
-                <span className="rounded-full border border-[var(--border-strong)] bg-white/85 px-3 py-1 font-mono-num text-[10px] font-semibold tracking-widest text-[var(--accent-cyan)] uppercase backdrop-blur-md dark:border-white/15 dark:bg-[#080B16]/75">
-                  National Youth Network
+          {/* Right Column: Purposeful Interactive Stage Console */}
+          <div className="relative flex items-center justify-center lg:col-span-5">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-6 rounded-full bg-gradient-to-tr from-[#456BFF]/16 via-[#8055FF]/12 to-[#32D6E9]/16 blur-[84px] dark:from-[#456BFF]/22 dark:via-[#8055FF]/16 dark:to-[#32D6E9]/18"
+            />
+
+            <div className="relative z-10 w-full max-w-[460px]">
+              <GlareHover
+                width="100%"
+                background="transparent"
+                borderRadius="16px"
+                borderColor="transparent"
+                glareColor={isLight ? '#3659F5' : '#32D6E9'}
+                glareOpacity={isLight ? 0.28 : 0.18}
+                blendMode={isLight ? 'normal' : 'screen'}
+                variant="sheen"
+                rimGlint
+                className="w-full"
+              >
+                <div className="w-full overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-[var(--shadow-elevated)] dark:bg-[#0D1222]">
+              {/* Top Console Chrome */}
+              <div className="flex items-center justify-between border-b border-[var(--border-subtle)] px-4 py-3">
+                <div className="flex items-center gap-2">
+                  <InteractUpLogo variant="mark" className="h-5 w-5 shrink-0" />
+                  <span className="font-mono-num text-[11px] font-semibold tracking-wider text-[var(--ink-secondary)] uppercase">
+                    Live Ecosystem Desk
+                  </span>
+                </div>
+                <span className="inline-flex items-center gap-1.5 font-mono-num text-[10px] font-medium text-[var(--accent-cyan)] uppercase">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-cyan)]" aria-hidden="true" />
+                  Interactive
                 </span>
-                <p className="mt-2 font-[var(--font-display)] text-2xl font-bold text-[#0B1021] drop-shadow-[0_1px_10px_rgba(255,255,255,0.9)] dark:text-[#F5F7FF] dark:drop-shadow-none sm:text-3xl">
-                  5,000+ Builders
-                </p>
-                <p className="mt-0.5 rounded-full bg-white/70 px-2.5 py-0.5 font-mono-num text-xs font-medium text-[#333E5E] dark:bg-transparent dark:text-[#A3AAC0]">
-                  14+ Initiatives · 45+ Chapters
-                </p>
               </div>
+
+              {/* Switchable Real Tracks */}
+              <div
+                role="tablist"
+                aria-label="Preview InteractUp flagship tracks"
+                className="grid grid-cols-3 border-b border-[var(--border-subtle)] bg-[var(--bg-well)]"
+              >
+                {HERO_STAGES.map((stage) => {
+                  const active = stage.id === heroStageId;
+                  return (
+                    <button
+                      key={stage.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      onClick={() => setHeroStageId(stage.id)}
+                      className={`cursor-pointer border-b-2 px-2 py-2.5 font-mono-num text-[11px] font-medium transition-colors ${
+                        active
+                          ? 'border-[var(--accent-primary)] bg-[var(--bg-surface)] text-[var(--ink-primary)]'
+                          : 'border-transparent text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
+                      }`}
+                    >
+                      {stage.tabLabel}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Active Stage Preview */}
+              <div className="space-y-5 p-5 sm:p-6">
+                <div className="space-y-2">
+                  <p className="font-mono-num text-[11px] font-medium tracking-wider text-[var(--accent-cyan)] uppercase">
+                    {activeStage.eyebrow}
+                  </p>
+                  <h2 className="text-xl font-semibold tracking-tight text-[var(--ink-primary)]">
+                    {activeStage.title}
+                  </h2>
+                  <p className="text-sm leading-relaxed text-[var(--ink-secondary)]">
+                    {activeStage.summary}
+                  </p>
+                </div>
+
+                {/* Tactile Equalizer / Cadence Visualizer */}
+                <div
+                  aria-hidden="true"
+                  className="flex h-12 items-end gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-well)] px-3.5 py-2.5"
+                >
+                  {activeStage.waveBars.map((heightPct, idx) => (
+                    <span
+                      key={idx}
+                      style={{ height: `${heightPct}%` }}
+                      className={`flex-1 rounded-full transition-all duration-300 ${
+                        idx % 3 === 0
+                          ? 'bg-[var(--accent-cyan)]'
+                          : idx % 2 === 0
+                            ? 'bg-[var(--accent-primary)]'
+                            : 'bg-[var(--accent-violet)]/80'
+                      }`}
+                    />
+                  ))}
+                </div>
+
+                {/* Crisp Architectural Key-Value Row */}
+                <div className="grid grid-cols-3 gap-2 border-t border-[var(--border-subtle)] pt-4">
+                  {activeStage.metrics.map((m) => (
+                    <div key={m.label}>
+                      <p className="font-mono-num text-[10px] text-[var(--ink-muted)] uppercase">
+                        {m.label}
+                      </p>
+                      <p className="mt-0.5 text-xs font-semibold text-[var(--ink-primary)]">
+                        {m.value}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="flex items-center justify-between border-t border-[var(--border-subtle)] pt-4">
+                  <Link
+                    to={activeStage.route}
+                    className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--accent-primary)] transition-colors hover:text-[var(--accent-primary-hover)] dark:text-[#32D6E9]"
+                  >
+                    <span>{activeStage.ctaLabel}</span>
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                  <a
+                    href={OFFICIAL_LINKS.whatsappCommunity}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 font-mono-num text-[11px] font-medium text-[var(--ink-muted)] transition-colors hover:text-[var(--ink-primary)]"
+                  >
+                    <span>Join Community</span>
+                    <ArrowUpRight className="h-3 w-3" />
+                  </a>
+                </div>
+              </div>
+            </div>
+              </GlareHover>
             </div>
           </div>
         </div>
 
-        {/* Scroll Indicator */}
+        {/* Quiet Scroll Anchor */}
         <div className="relative z-10 flex justify-center pb-6">
           <a
-            href="#india-map"
-            className="inline-flex min-h-[40px] items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-white/85 px-4 py-1.5 font-mono-num text-[11px] text-[var(--ink-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)] dark:border-white/10 dark:bg-[#0D1222]/75 dark:text-[#A3AAC0] dark:hover:border-[#456BFF]/50 dark:hover:text-[#F5F7FF]"
+            href="#metrics"
+            className="inline-flex items-center gap-2 font-mono-num text-[11px] tracking-widest text-[var(--ink-muted)] uppercase transition-colors hover:text-[var(--ink-primary)]"
           >
-            <span>Scroll to explore the ecosystem</span>
-            <ArrowDown className="h-3.5 w-3.5 animate-bounce text-[var(--accent-cyan)]" />
+            <span>Scroll to explore</span>
+            <ArrowDown className="h-3.5 w-3.5 text-[var(--accent-cyan)]" />
           </a>
         </div>
       </section>
 
       {/* ====================================================================
-          2. NATIONAL PRESENCE — INTERACTIVE INDIA MAP
+          2. HAIRLINE METRIC LEDGER (BORDERLESS EDITORIAL STRIP)
       ==================================================================== */}
       <section
-        id="india-map"
-        className="mx-auto max-w-7xl px-4 pt-20 sm:px-6 lg:px-8 lg:pt-28"
+        id="metrics"
+        aria-label="Verified InteractUp network reach"
+        className="border-y border-[var(--border-subtle)] bg-[var(--bg-surface)]"
       >
-        <AnimatedContent distance={32} duration={0.7} threshold={0.12}>
-          <SectionHeader
-            eyebrow="National Presence"
-            eyebrowTone="emerald"
-            title="One Nation. Countless Possibilities."
-            description="Verified InteractUp hubs in New Delhi and Bengaluru alongside illustrative network nodes representing our growing 45+ chapter footprint."
-            className="mb-10"
-          />
-          <IndiaNetworkMap />
-        </AnimatedContent>
+        <div className="mx-auto grid max-w-7xl grid-cols-2 divide-y divide-[var(--border-subtle)] sm:grid-cols-3 lg:grid-cols-6 lg:divide-x lg:divide-y-0">
+          {VERIFIED_COUNTERS.map((stat) => (
+            <div key={stat.label} className="px-5 py-6 sm:px-6 lg:py-7">
+              <div className="font-mono-num text-2xl font-bold tracking-tight text-[var(--ink-primary)] sm:text-3xl">
+                <CountUp
+                  to={stat.to}
+                  separator=","
+                  suffix={stat.suffix}
+                  duration={1.2}
+                  easing="expo"
+                />
+              </div>
+              <p className="mt-1 text-xs font-medium text-[var(--ink-secondary)]">
+                {stat.label}
+              </p>
+            </div>
+          ))}
+        </div>
+        <div className="border-t border-[var(--border-subtle)] bg-[var(--bg-canvas)]/70 py-3">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <LogoLoop
+              logos={PARTNER_LOOP_ITEMS}
+              speed={36}
+              gap={44}
+              logoHeight={20}
+              pauseOnHover
+              fadeOut
+              fadeOutColor={isLight ? '#f4f6fc' : '#080b16'}
+              ariaLabel="InteractUp speaker lineage, hubs, and flagship tracks"
+            />
+          </div>
+        </div>
       </section>
 
       {/* ====================================================================
-          3. INTERACTUP ECOSYSTEM (8 PILLARS + TOPOLOGY ATLAS)
+          3. ECOSYSTEM DIRECTORY (01–08 EDITORIAL INDEX + ATLAS TOPOLOGY)
       ==================================================================== */}
       <section
         id="ecosystem"
         className="mx-auto max-w-7xl px-4 pt-20 sm:px-6 lg:px-8 lg:pt-28"
       >
-        <AnimatedContent distance={32} duration={0.7} threshold={0.1}>
-          <SectionHeader
-            eyebrow="InteractUp Ecosystem"
-            title="More Than an Organization. An Entire Ecosystem."
-            description="Eight interconnected pillars turning student ambition into real leadership, ventures, communication mastery, and civic impact."
-            action={
-              <Button to="/opportunities" variant="secondary" rightIcon={<ArrowRight className="h-4 w-4" />}>
-                Find Your Circle
-              </Button>
-            }
-            className="mb-10"
-          />
+        <AnimatedContent distance={28} duration={0.65} threshold={0.08}>
+          <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
+            {/* Sticky Left Statement + Active Pillar Detail */}
+            <div className="space-y-6 lg:sticky lg:top-24 lg:col-span-5">
+              <div className="space-y-3">
+                <p className="font-mono-num text-[11px] font-semibold tracking-[0.14em] text-[var(--accent-cyan)] uppercase">
+                  InteractUp Ecosystem
+                </p>
+                <h2 className="text-3xl font-semibold tracking-[-0.03em] leading-[1.08] sm:text-4xl lg:text-[2.65rem]">
+                  More Than an Organization. An Entire Ecosystem.
+                </h2>
+                <p className="text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-base">
+                  Eight interconnected pillars turning student ambition into real leadership,
+                  ventures, communication mastery, and civic action.
+                </p>
+              </div>
 
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {ECOSYSTEM_PILLARS.map((pillar) => {
-              const Icon = pillar.icon;
-              return (
-                <SpotlightCard
-                  key={pillar.id}
-                  theme={theme}
-                  spotlightColor="#456BFF"
-                  borderGlow={0.75}
-                  className="flex flex-col justify-between rounded-2xl border border-[var(--border-subtle)] bg-white p-5 text-[var(--ink-primary)] transition-transform duration-200 hover:-translate-y-1 dark:bg-[#0D1222] dark:text-[#F5F7FF]"
+              <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-[var(--shadow-card)]">
+                <div className="flex items-center justify-between font-mono-num text-[11px] text-[var(--ink-muted)] uppercase">
+                  <span>Selected Track · {activePillar.num}</span>
+                  <span className="text-[var(--accent-primary)]">{activePillar.tag}</span>
+                </div>
+                <h3 className="mt-2 text-lg font-semibold text-[var(--ink-primary)]">
+                  {activePillar.title}
+                </h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
+                  {activePillar.desc}
+                </p>
+                <div className="mt-4 pt-3 border-t border-[var(--border-subtle)]">
+                  <Link
+                    to={activePillar.route}
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--accent-primary)] hover:underline dark:text-[#32D6E9]"
+                  >
+                    <span>Explore {activePillar.tag}</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap gap-3">
+                <Button
+                  to="/opportunities"
+                  variant="primary"
+                  rightIcon={<ArrowRight className="h-4 w-4" />}
                 >
-                  <div className="space-y-3">
-                    <div className="flex items-center justify-between">
-                      <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--border-strong)] bg-[var(--accent-primary-soft)] text-[var(--accent-cyan)]">
-                        <Icon className="h-5 w-5" />
+                  Find Your Circle
+                </Button>
+                <Button to="/passport" variant="outline">
+                  Open Growth Passport
+                </Button>
+              </div>
+            </div>
+
+            {/* Right Column: Hairline 01–08 Editorial List (No Identical Icon Cards) */}
+            <div className="border-y border-[var(--border-subtle)] divide-y divide-[var(--border-subtle)] lg:col-span-7">
+              {ECOSYSTEM_PILLARS.map((pillar) => {
+                const isSelected = pillar.id === activePillarId;
+                return (
+                  <div
+                    key={pillar.id}
+                    onMouseEnter={() => setActivePillarId(pillar.id)}
+                    onFocus={() => setActivePillarId(pillar.id)}
+                    className={`group flex flex-col gap-3 px-2 py-5 transition-colors sm:flex-row sm:items-center sm:justify-between sm:px-4 ${
+                      isSelected ? 'bg-[var(--bg-surface)]/90' : 'hover:bg-[var(--bg-surface)]/60'
+                    }`}
+                  >
+                    <div className="flex items-start gap-4 sm:items-center">
+                      <span
+                        className={`font-mono-num text-xs font-semibold pt-0.5 sm:pt-0 ${
+                          isSelected ? 'text-[var(--accent-cyan)]' : 'text-[var(--ink-muted)]'
+                        }`}
+                      >
+                        {pillar.num}
                       </span>
-                      <span className="font-mono-num text-[10px] font-semibold tracking-wider text-[var(--accent-violet)] uppercase">
-                        {pillar.tag}
-                      </span>
+                      <div className="space-y-1">
+                        <div className="flex flex-wrap items-center gap-2.5">
+                          <Link
+                            to={pillar.route}
+                            className="text-base font-semibold text-[var(--ink-primary)] transition-colors group-hover:text-[var(--accent-primary)] dark:group-hover:text-[#32D6E9] sm:text-lg"
+                          >
+                            {pillar.title}
+                          </Link>
+                          <span className="font-mono-num text-[10px] font-medium tracking-wider text-[var(--ink-muted)] uppercase">
+                            / {pillar.tag}
+                          </span>
+                        </div>
+                        <p className="max-w-xl text-sm text-[var(--ink-secondary)]">
+                          {pillar.desc}
+                        </p>
+                      </div>
                     </div>
-                    <h3 className="text-lg font-semibold text-[var(--ink-primary)] dark:text-[#F5F7FF]">
-                      {pillar.title}
-                    </h3>
-                    <p className="text-sm leading-relaxed text-[var(--ink-secondary)] dark:text-[#A3AAC0]">
-                      {pillar.desc}
-                    </p>
-                  </div>
-                  <div className="mt-5 border-t border-[var(--border-subtle)] pt-3 dark:border-white/[0.07]">
-                    <Button
+
+                    <Link
                       to={pillar.route}
-                      variant="ghost"
-                      size="sm"
-                      rightIcon={<ArrowRight className="h-3.5 w-3.5" />}
-                      className="px-0 text-[var(--accent-primary)] hover:bg-transparent hover:underline dark:text-[#32D6E9]"
+                      aria-label={`Open ${pillar.title}`}
+                      className="inline-flex shrink-0 items-center gap-1.5 pl-8 font-mono-num text-xs font-medium text-[var(--ink-secondary)] transition-colors group-hover:text-[var(--ink-primary)] sm:pl-0"
                     >
-                      Explore track
-                    </Button>
+                      <span className="sm:hidden lg:inline">Open</span>
+                      <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
+                    </Link>
                   </div>
-                </SpotlightCard>
-              );
-            })}
+                );
+              })}
+            </div>
           </div>
 
-          <div className="mt-10">
+          <div className="mt-14">
             <EcosystemAtlas />
           </div>
         </AnimatedContent>
       </section>
 
       {/* ====================================================================
-          4. OPPORTUNITY DISCOVERY EXPERIENCE
+          4. NATIONAL PRESENCE — INTERACTIVE INDIA MAP
+      ==================================================================== */}
+      <section
+        id="india-map"
+        className="mx-auto max-w-7xl px-4 pt-20 sm:px-6 lg:px-8 lg:pt-28"
+      >
+        <AnimatedContent distance={28} duration={0.65} threshold={0.08}>
+          <div className="mb-10 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+            <div className="max-w-2xl space-y-2.5">
+              <p className="font-mono-num text-[11px] font-semibold tracking-[0.14em] text-[var(--accent-cyan)] uppercase">
+                National Presence
+              </p>
+              <h2 className="text-3xl font-semibold tracking-[-0.03em] leading-[1.08] sm:text-4xl lg:text-[2.65rem]">
+                One Nation. Countless Possibilities.
+              </h2>
+              <p className="text-sm text-[var(--ink-secondary)] sm:text-base">
+                Verified InteractUp hubs in New Delhi and Bengaluru alongside illustrative network
+                nodes representing our growing 45+ chapter footprint.
+              </p>
+            </div>
+            <Button to="/campus" variant="outline" rightIcon={<ArrowRight className="h-4 w-4" />}>
+              Campus Collaborations
+            </Button>
+          </div>
+          <IndiaNetworkMap />
+        </AnimatedContent>
+      </section>
+
+      {/* ====================================================================
+          5. OPPORTUNITY DISCOVERY + SIGNATURE LABS STRIP
       ==================================================================== */}
       <section className="mx-auto max-w-7xl px-4 pt-20 sm:px-6 lg:px-8 lg:pt-28">
-        <AnimatedContent distance={32} duration={0.7} threshold={0.1}>
-          <SectionHeader
-            eyebrow="Opportunity Discovery"
-            eyebrowTone="indigo"
-            title="Find Your Next Opportunity."
-            description="Search and filter verified InteractUp programs across communication, competitions, startups, wellness, and campus immersion—all 100% free for student builders."
-            action={
-              <Button to="/opportunities" variant="primary" rightIcon={<ArrowRight className="h-4 w-4" />}>
-                Full Hub &amp; Circle Finder
-              </Button>
-            }
-            className="mb-8"
-          />
+        <AnimatedContent distance={28} duration={0.65} threshold={0.08}>
+          <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+            <div className="max-w-2xl space-y-2.5">
+              <p className="font-mono-num text-[11px] font-semibold tracking-[0.14em] text-[var(--accent-primary)] uppercase">
+                Opportunity Discovery
+              </p>
+              <h2 className="text-3xl font-semibold tracking-[-0.03em] leading-[1.08] sm:text-4xl lg:text-[2.65rem]">
+                Find Your Next Opportunity.
+              </h2>
+              <p className="text-sm text-[var(--ink-secondary)] sm:text-base">
+                Filter verified InteractUp programs across communication, competitions, startups,
+                and campus immersion—all 100% free for student builders.
+              </p>
+            </div>
+            <Button
+              to="/opportunities"
+              variant="primary"
+              rightIcon={<ArrowRight className="h-4 w-4" />}
+              className="shrink-0"
+            >
+              Full Hub &amp; Circle Finder
+            </Button>
+          </div>
 
           <div className="mb-8 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
             <Tabs
@@ -547,14 +850,11 @@ export function HomePage() {
             />
             <form
               onSubmit={handleOpportunitySearchSubmit}
-              className="w-full lg:w-[24rem]"
+              className="w-full lg:w-[23rem]"
               role="search"
               aria-label="Search InteractUp opportunities"
             >
-              <label
-                htmlFor="home-opp-search"
-                className="mb-1.5 block text-xs font-semibold tracking-wider text-[var(--ink-muted)] uppercase"
-              >
+              <label htmlFor="home-opp-search" className="sr-only">
                 Search opportunities
               </label>
               <div className="flex items-center gap-2">
@@ -573,35 +873,19 @@ export function HomePage() {
                     className="h-11 w-full rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-surface)] pr-3.5 pl-10 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] transition-colors focus:border-[var(--accent-primary)]"
                   />
                 </div>
-                <Button type="submit" variant="primary" size="md" className="shrink-0 px-4">
+                <Button type="submit" variant="secondary" size="md" className="shrink-0 px-4">
                   Search
                 </Button>
               </div>
             </form>
           </div>
 
-          {oppQuery.trim() && (
-            <div className="mb-5 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-muted)]/70 px-4 py-2.5 text-xs">
-              <span className="text-[var(--ink-secondary)]">
-                Showing quick matches for{' '}
-                <strong className="text-[var(--ink-primary)]">&ldquo;{oppQuery.trim()}&rdquo;</strong>
-              </span>
-              <Button
-                to={buildHubSearchUrl()}
-                variant="ghost"
-                size="sm"
-                rightIcon={<ArrowRight className="h-3.5 w-3.5" />}
-                className="text-[var(--accent-primary)]"
-              >
-                Open in Opportunity Hub
-              </Button>
-            </div>
-          )}
-
+          {/* Swiss Hairline 1px-Divided Grid (No Generic Card Soup) */}
           {filteredInitiatives.length === 0 ? (
-            <Card padding="lg" className="space-y-3 text-center">
+            <div className="space-y-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-8 text-center">
               <p className="text-sm text-[var(--ink-secondary)]">
-                No verified opportunities matched &ldquo;{oppQuery}&rdquo;. Try clearing your filter or searching the full Opportunity Hub.
+                No verified opportunities matched &ldquo;{oppQuery}&rdquo;. Try clearing your filter
+                or searching the full Opportunity Hub.
               </p>
               <div className="flex flex-wrap justify-center gap-2.5">
                 <Button
@@ -618,99 +902,92 @@ export function HomePage() {
                   Search Full Opportunity Hub
                 </Button>
               </div>
-            </Card>
+            </div>
           ) : (
-            <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--border-subtle)] md:grid-cols-2 lg:grid-cols-3">
               {filteredInitiatives.map((item) => (
-                <Card key={item.id} interactive spotlight className="flex flex-col justify-between space-y-5">
+                <article
+                  key={item.id}
+                  className="flex flex-col justify-between bg-[var(--bg-surface)] p-6 transition-colors hover:bg-[var(--bg-muted)]/35"
+                >
                   <div className="space-y-3">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <Badge tone={item.format === 'Institutional' ? 'amber' : 'emerald'}>
+                    <div className="flex items-center justify-between gap-2 font-mono-num text-[11px] uppercase">
+                      <span
+                        className={
+                          item.format === 'Institutional'
+                            ? 'text-[var(--accent-amber)]'
+                            : 'text-[var(--accent-cyan)]'
+                        }
+                      >
                         {item.format}
-                      </Badge>
-                      <span className="font-mono-num text-[11px] text-[var(--ink-muted)]">
-                        {item.cadence}
                       </span>
+                      <span className="text-[var(--ink-muted)]">{item.cadence}</span>
                     </div>
-                    <h3 className="text-lg font-semibold leading-snug">{item.title}</h3>
-                    <p className="text-sm text-[var(--ink-secondary)]">{item.description}</p>
+                    <h3 className="text-lg font-semibold leading-snug text-[var(--ink-primary)]">
+                      {item.title}
+                    </h3>
+                    <p className="text-sm leading-relaxed text-[var(--ink-secondary)]">
+                      {item.description}
+                    </p>
                   </div>
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-4">
-                    <Button
+                  <div className="mt-6 flex items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-4">
+                    <Link
                       to={item.recommendedRoute}
-                      variant="ghost"
-                      size="sm"
-                      rightIcon={<ArrowRight className="h-3.5 w-3.5" />}
-                      className="px-2"
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--ink-secondary)] transition-colors hover:text-[var(--ink-primary)]"
                     >
-                      View Details
-                    </Button>
-                    <Button
+                      <span>Program details</span>
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </Link>
+                    <a
                       href={item.externalUrl}
-                      variant="secondary"
-                      size="sm"
-                      rightIcon={<ArrowUpRight className="h-3.5 w-3.5" />}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1 font-mono-num text-xs font-semibold text-[var(--accent-primary)] hover:underline dark:text-[#32D6E9]"
                     >
-                      {item.ctaLabel}
-                    </Button>
+                      <span>{item.ctaLabel}</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </a>
                   </div>
-                </Card>
+                </article>
               ))}
             </div>
           )}
-        </AnimatedContent>
-      </section>
 
-      {/* ====================================================================
-          5. PRESERVED & UPGRADED SIGNATURE EXPERIENCES
-      ==================================================================== */}
-      <section className="mx-auto max-w-7xl px-4 pt-20 sm:px-6 lg:px-8 lg:pt-28">
-        <AnimatedContent distance={32} duration={0.7} threshold={0.1}>
-          <SectionHeader
-            eyebrow="Interactive Experiences"
-            eyebrowTone="emerald"
-            title="Signature labs, upgraded for real-world use"
-            description="Every flagship InteractUp interactive tool—redesigned, accessible, and integrated into one unified journey."
-            className="mb-10"
-          />
-
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {UPGRADED_EXPERIENCES.map((exp) => {
-              const Icon = exp.icon;
+          {/* Compact Interactive Labs Bar (MotionSites glow-border background-clip craft) */}
+          <div className="mt-6 grid gap-4 sm:grid-cols-3">
+            {SIGNATURE_TOOLS.map((tool, idx) => {
+              const Icon = tool.icon;
+              const borderGradients = [
+                'linear-gradient(137deg, #456BFF 0%, #32D6E9 55%, #8055FF 100%)',
+                'linear-gradient(137deg, #8055FF 0%, #456BFF 50%, #32D6E9 100%)',
+                'linear-gradient(137deg, #32D6E9 0%, #456BFF 55%, #8055FF 100%)',
+              ];
+              const grad = borderGradients[idx % borderGradients.length];
               return (
-                <BorderGlow
-                  key={exp.title}
-                  colors={['#456BFF', '#8055FF', '#32D6E9']}
-                  backgroundColor={isLight ? '#FFFFFF' : '#0D1222'}
-                  borderRadius={16}
-                  className="p-5 text-[var(--ink-primary)] dark:text-[#F5F7FF]"
-                >
-                  <div className="flex h-full flex-col justify-between space-y-4">
-                    <div className="space-y-2.5">
-                      <div className="flex items-center justify-between">
-                        <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--accent-primary-soft)] text-[var(--accent-cyan)] dark:bg-[#456BFF]/20 dark:text-[#32D6E9]">
-                          <Icon className="h-4.5 w-4.5" />
-                        </span>
-                        <Badge tone="indigo">{exp.badge}</Badge>
+                <div key={tool.title} className="group relative">
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-1 rounded-2xl opacity-15 blur-[22px] transition-opacity duration-300 group-hover:opacity-45 dark:opacity-25 dark:group-hover:opacity-60"
+                    style={{ background: grad }}
+                  />
+                  <Link
+                    to={tool.route}
+                    style={{
+                      background: `linear-gradient(var(--bg-surface), var(--bg-surface)) padding-box, ${grad} border-box`,
+                    }}
+                    className="relative z-10 flex h-full items-start justify-between gap-3 rounded-2xl border-2 border-transparent px-4 py-4 shadow-[var(--shadow-card)] transition-transform duration-200 group-hover:-translate-y-0.5"
+                  >
+                    <div className="space-y-1">
+                      <div className="flex items-center gap-2 font-mono-num text-[10px] font-semibold tracking-wider text-[var(--accent-cyan)] uppercase">
+                        <Icon className="h-3.5 w-3.5" />
+                        <span>{tool.num}</span>
                       </div>
-                      <h3 className="text-lg font-semibold text-[var(--ink-primary)] dark:text-[#F5F7FF]">
-                        {exp.title}
-                      </h3>
-                      <p className="text-sm text-[var(--ink-secondary)] dark:text-[#A3AAC0]">
-                        {exp.desc}
-                      </p>
+                      <p className="text-sm font-semibold text-[var(--ink-primary)]">{tool.title}</p>
+                      <p className="text-xs text-[var(--ink-secondary)]">{tool.detail}</p>
                     </div>
-                    <Button
-                      to={exp.route}
-                      variant="secondary"
-                      size="sm"
-                      rightIcon={<ArrowRight className="h-3.5 w-3.5" />}
-                      className="self-start"
-                    >
-                      Open Experience
-                    </Button>
-                  </div>
-                </BorderGlow>
+                    <ArrowRight className="mt-1 h-4 w-4 shrink-0 text-[var(--ink-muted)] transition-transform group-hover:translate-x-1 group-hover:text-[var(--ink-primary)]" />
+                  </Link>
+                </div>
               );
             })}
           </div>
@@ -718,312 +995,283 @@ export function HomePage() {
       </section>
 
       {/* ====================================================================
-          6. IMPACT & ACHIEVEMENTS ("Turning Ambition Into Action.")
-      ==================================================================== */}
-      <section className="relative mx-auto max-w-7xl px-4 pt-20 sm:px-6 lg:px-8 lg:pt-28">
-        <div className="relative overflow-hidden rounded-3xl border border-[var(--border-strong)] bg-[#EEF2FF] p-6 text-[var(--ink-primary)] shadow-[var(--shadow-specular)] dark:bg-[#080B16] dark:text-[#F5F7FF] sm:p-10 lg:p-12">
-          <div className="pointer-events-none absolute inset-0 opacity-25 dark:opacity-35">
-            <Aurora
-              colorStops={['#456BFF', '#8055FF', '#32D6E9']}
-              amplitude={0.85}
-              blend={0.55}
-              speed={0.4}
-              lightMode={isLight}
-            />
-          </div>
-
-          <div className="relative z-10">
-            <SectionHeader
-              eyebrow="Impact & Achievements"
-              eyebrowTone="emerald"
-              title="Turning Ambition Into Action."
-              description="Verified community metrics reported across InteractUp's national youth network and showcases."
-              action={
-                <Button to="/impact" variant="primary" rightIcon={<ArrowRight className="h-4 w-4" />}>
-                  Full Impact &amp; Committee
-                </Button>
-              }
-              className="mb-10"
-            />
-
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {VERIFIED_COUNTERS.map((stat) => (
-                <div
-                  key={stat.label}
-                  className="rounded-2xl border border-[var(--border-subtle)] bg-white/90 p-5 backdrop-blur-md dark:border-white/10 dark:bg-[#0D1222]/85"
-                >
-                  <div className="font-mono-num text-3xl font-bold text-[var(--ink-primary)] dark:text-[#F5F7FF] sm:text-4xl">
-                    <CountUp
-                      to={stat.to}
-                      separator=","
-                      suffix={stat.suffix}
-                      duration={1.3}
-                      easing="expo"
-                    />
-                  </div>
-                  <p className="mt-1.5 text-sm font-semibold text-[var(--accent-cyan)]">
-                    {stat.label}
-                  </p>
-                  <p className="mt-0.5 text-xs text-[var(--ink-secondary)] dark:text-[#A3AAC0]">
-                    {stat.detail}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ====================================================================
-          7. EVENTS & EXPERIENCES PREVIEW
+          6. STAKEHOLDER PATHWAYS (TRUE INTERACTIVE SPLIT SWITCHER)
       ==================================================================== */}
       <section className="mx-auto max-w-7xl px-4 pt-20 sm:px-6 lg:px-8 lg:pt-28">
-        <AnimatedContent distance={32} duration={0.7} threshold={0.1}>
-          <SectionHeader
-            eyebrow="Events & Experiences"
-            title="Live stages, city chapters, and operator talks"
-            description="From weekly fluency chapters and Bengaluru meetups to Mock Press debates and executive Leader Talks."
-            action={
-              <Button to="/events" variant="secondary" rightIcon={<ArrowRight className="h-4 w-4" />}>
-                Open Events Explorer
-              </Button>
-            }
-            className="mb-10"
-          />
-
-          <div className="grid gap-5 md:grid-cols-2">
-            {featuredEvents.map((evt) => (
-              <Card key={evt.id} interactive spotlight className="flex flex-col justify-between space-y-4">
-                <div className="space-y-2.5">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <Badge tone={evt.isUpcoming ? 'emerald' : 'indigo'}>
-                      {evt.dateLabel}
-                    </Badge>
-                    <span className="font-mono-num text-xs text-[var(--ink-muted)]">
-                      {evt.city}
-                    </span>
-                  </div>
-                  <h3 className="text-xl font-semibold">{evt.title}</h3>
-                  <p className="text-sm text-[var(--ink-secondary)]">{evt.summary}</p>
-                </div>
-                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-3.5">
-                  <span className="text-xs font-medium text-[var(--ink-muted)]">
-                    Host: {evt.speakerOrHost}
-                  </span>
-                  <Button
-                    href={evt.actionUrl}
-                    variant="ghost"
-                    size="sm"
-                    rightIcon={<ArrowUpRight className="h-3.5 w-3.5" />}
-                  >
-                    {evt.actionLabel}
-                  </Button>
-                </div>
-              </Card>
-            ))}
+        <AnimatedContent distance={28} duration={0.65} threshold={0.08}>
+          <div className="mb-10 max-w-2xl space-y-2.5">
+            <p className="font-mono-num text-[11px] font-semibold tracking-[0.14em] text-[var(--accent-amber)] uppercase">
+              Stakeholder Pathways
+            </p>
+            <h2 className="text-3xl font-semibold tracking-[-0.03em] leading-[1.08] sm:text-4xl lg:text-[2.65rem]">
+              Different Ambitions. One Connected Ecosystem.
+            </h2>
+            <p className="text-sm text-[var(--ink-secondary)] sm:text-base">
+              Select who you represent to inspect the exact InteractUp programs, chapters, and entry
+              points built for you.
+            </p>
           </div>
-        </AnimatedContent>
-      </section>
 
-      {/* ====================================================================
-          8. FOUR ENGAGEMENT PATHWAYS ("Different Ambitions. One Connected Ecosystem.")
-      ==================================================================== */}
-      <section className="mx-auto max-w-7xl px-4 pt-20 sm:px-6 lg:px-8 lg:pt-28">
-        <AnimatedContent distance={32} duration={0.7} threshold={0.1}>
-          <SectionHeader
-            eyebrow="Stakeholder Pathways"
-            eyebrowTone="amber"
-            title="Different Ambitions. One Connected Ecosystem."
-            description="Dedicated journeys built for students, colleges, corporate partners, and youth communities."
-            align="center"
-            className="mb-8"
-          />
-
-          {/* Interactive A / B / C / D Ambition Selector */}
-          <div className="mb-8 flex justify-center">
+          <div className="grid overflow-hidden rounded-3xl border border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-[var(--shadow-card)] lg:grid-cols-12">
+            {/* Left Selector Rail */}
             <div
               role="tablist"
               aria-label="Select your InteractUp ambition pathway"
-              className="inline-flex max-w-full flex-wrap justify-center gap-1.5 rounded-2xl bg-[var(--bg-well)] p-1.5 shadow-[inset_0_0_0_1px_var(--border-subtle)] md:rounded-full"
+              className="divide-y divide-[var(--border-subtle)] border-b border-[var(--border-subtle)] bg-[var(--bg-well)] lg:col-span-5 lg:border-r lg:border-b-0"
             >
-              {AMBITION_CARDS.map((item) => {
-                const active = selectedAmbition === item.key;
+              {AUDIENCE_PATHWAYS.map((pathway, idx) => {
+                const active = pathway.id === selectedAudience;
                 return (
                   <button
-                    key={item.key}
-                    role="tab"
+                    key={pathway.id}
                     type="button"
+                    role="tab"
                     aria-selected={active}
-                    onClick={() => setSelectedAmbition(item.key)}
-                    className={`min-h-[40px] rounded-xl px-4 py-1.5 font-mono-num text-xs font-semibold transition-all cursor-pointer md:rounded-full ${
+                    onClick={() => setSelectedAudience(pathway.id)}
+                    className={`flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-5 text-left transition-colors sm:px-6 ${
                       active
-                        ? 'bg-[var(--accent-primary)] text-white shadow-[0_6px_18px_-6px_rgba(69,107,255,0.75)]'
-                        : 'text-[var(--ink-secondary)] hover:bg-[var(--bg-muted)] hover:text-[var(--ink-primary)]'
+                        ? 'bg-[var(--bg-surface)]'
+                        : 'hover:bg-[var(--bg-surface)]/55'
                     }`}
                   >
-                    {item.shortLabel}
+                    <div className="space-y-1">
+                      <span
+                        className={`font-mono-num text-[11px] font-semibold uppercase ${
+                          active ? 'text-[var(--accent-cyan)]' : 'text-[var(--ink-muted)]'
+                        }`}
+                      >
+                        0{idx + 1} · Audience
+                      </span>
+                      <p
+                        className={`text-base font-semibold sm:text-lg ${
+                          active ? 'text-[var(--ink-primary)]' : 'text-[var(--ink-secondary)]'
+                        }`}
+                      >
+                        {pathway.label}
+                      </p>
+                    </div>
+                    <span
+                      className={`h-2.5 w-2.5 shrink-0 rounded-full transition-colors ${
+                        active ? 'bg-[var(--accent-primary)]' : 'bg-[var(--border-subtle)]'
+                      }`}
+                      aria-hidden="true"
+                    />
                   </button>
                 );
               })}
             </div>
-          </div>
 
-          <div className="grid gap-5 md:grid-cols-2">
-            {AMBITION_CARDS.map((card) => {
-              const isFocused = selectedAmbition === card.key;
-              return (
-                <Card
-                  key={card.key}
-                  framed
-                  spotlight
-                  padding="lg"
-                  onClick={() => setSelectedAmbition(card.key)}
-                  className={`flex cursor-pointer flex-col justify-between space-y-6 transition-all ${
-                    isFocused
-                      ? 'ring-2 ring-[var(--accent-primary)] shadow-[var(--shadow-elevated)]'
-                      : 'opacity-95 hover:opacity-100'
-                  }`}
+            {/* Right Active Pathway Spotlight */}
+            <div
+              role="tabpanel"
+              aria-label={activePathway.label}
+              className="relative flex flex-col justify-between overflow-hidden p-6 sm:p-10 lg:col-span-7"
+            >
+              <div className="pointer-events-none absolute inset-0 opacity-55 dark:opacity-28">
+                <Aurora
+                  colorStops={['#456BFF', '#8055FF', '#32D6E9']}
+                  amplitude={0.85}
+                  blend={isLight ? 0.65 : 0.5}
+                  brightness={isLight ? 1.25 : 1}
+                  speed={0.4}
+                  lightMode={isLight}
+                />
+              </div>
+
+              <div className="relative z-10 space-y-5">
+                <p className="font-mono-num text-[11px] font-semibold tracking-wider text-[var(--accent-cyan)] uppercase">
+                  For {activePathway.label}
+                </p>
+                <h3 className="text-2xl font-semibold tracking-tight leading-snug text-[var(--ink-primary)] sm:text-3xl">
+                  {activePathway.headline}
+                </h3>
+                <p className="max-w-xl text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-base">
+                  {activePathway.summary}
+                </p>
+
+                <ul className="space-y-2.5 border-t border-[var(--border-subtle)] pt-5">
+                  {activePathway.keyHighlights.map((highlight) => (
+                    <li
+                      key={highlight}
+                      className="flex items-start gap-2.5 text-sm text-[var(--ink-primary)]"
+                    >
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-cyan)]" />
+                      <span>{highlight}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="relative z-10 mt-8 flex flex-wrap items-center gap-3.5 border-t border-[var(--border-subtle)] pt-6">
+                <Button
+                  to={activePathway.primaryRoute}
+                  variant="primary"
+                  size="md"
+                  rightIcon={<ArrowRight className="h-4 w-4" />}
                 >
-                  <div className="space-y-2.5">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className={`font-mono-num text-xs font-semibold uppercase ${card.accentClass}`}>
-                        {card.eyebrow}
-                      </span>
-                      {isFocused && <Badge tone="indigo">Selected Pathway</Badge>}
-                    </div>
-                    <h3 className="text-2xl font-semibold text-[var(--ink-primary)]">
-                      {card.title}
-                    </h3>
-                    <p className="text-sm text-[var(--ink-secondary)]">{card.desc}</p>
-                  </div>
-                  <div
-                    onClick={(e) => e.stopPropagation()}
-                    className="pt-1"
-                  >
-                    {card.to ? (
-                      <Button
-                        to={card.to}
-                        variant={card.variant}
-                        size="md"
-                        rightIcon={<ArrowRight className="h-4 w-4" />}
-                      >
-                        {card.ctaLabel}
-                      </Button>
-                    ) : (
-                      <Button
-                        href={card.href ?? OFFICIAL_LINKS.whatsappCommunity}
-                        variant={card.variant}
-                        size="md"
-                        rightIcon={<ArrowUpRight className="h-4 w-4" />}
-                      >
-                        {card.ctaLabel}
-                      </Button>
-                    )}
-                  </div>
-                </Card>
-              );
-            })}
+                  {activePathway.primaryCtaLabel}
+                </Button>
+                <Button
+                  href={activePathway.secondaryUrl}
+                  variant="outline"
+                  size="md"
+                  rightIcon={<ArrowUpRight className="h-4 w-4" />}
+                >
+                  {activePathway.secondaryCtaLabel}
+                </Button>
+              </div>
+            </div>
           </div>
         </AnimatedContent>
       </section>
 
       {/* ====================================================================
-          9. PARTNERS & COMMUNITY STORYTELLING
+          7. EVENTS SCHEDULE & PARTNER / GOVERNANCE LEDGER
       ==================================================================== */}
       <section className="mx-auto max-w-7xl px-4 pt-20 sm:px-6 lg:px-8 lg:pt-28">
-        <div className="grid gap-8 lg:grid-cols-12">
-          {/* Partners & Speaker Lineage */}
-          <Card tone="obsidian" padding="lg" className="space-y-6 lg:col-span-7">
-            <div className="space-y-2">
-              <Badge tone="indigo">Partners &amp; Speaker Organizations</Badge>
-              <h3 className="text-2xl font-semibold text-[var(--ink-primary)] dark:text-[#F5F7FF] sm:text-3xl">
-                Building Bridges Between Ideas and Opportunities.
-              </h3>
-              <p className="text-sm text-[var(--ink-secondary)] dark:text-[#A3AAC0]">
-                Backed by Blueprint Syndicate venture pitch submissions and past Leader Talk sessions
-                featuring operators from recognized global &amp; Indian enterprises.
-              </p>
+        <div className="grid gap-12 lg:grid-cols-12">
+          {/* Chronological Events Calendar Feed */}
+          <div className="space-y-6 lg:col-span-7">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div className="space-y-1.5">
+                <p className="font-mono-num text-[11px] font-semibold tracking-[0.14em] text-[var(--accent-cyan)] uppercase">
+                  Events &amp; Showcases
+                </p>
+                <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+                  Live stages &amp; chapter calendar
+                </h2>
+              </div>
+              <Button to="/events" variant="ghost" size="sm" rightIcon={<ArrowRight className="h-4 w-4" />}>
+                All Events
+              </Button>
             </div>
 
-            <div className="grid gap-3 sm:grid-cols-2">
-              {[
-                { name: 'Blueprint Syndicate Partners', note: 'Verified Startup Pitch Channel' },
-                { name: 'Bain & Company (VP)', note: 'Featured Leader Talk Guest' },
-                { name: 'Paytm (VP)', note: 'Featured Leader Talk Guest' },
-                { name: 'Volvo India (HR Lead)', note: 'Featured Leader Talk Guest' },
-              ].map((org) => (
+            <div className="border-y border-[var(--border-subtle)] divide-y divide-[var(--border-subtle)]">
+              {featuredEvents.map((evt) => (
                 <div
-                  key={org.name}
-                  className="rounded-xl border border-[var(--border-subtle)] bg-white/85 px-4 py-3 dark:border-white/10 dark:bg-[#080B16]/75"
+                  key={evt.id}
+                  className="flex flex-col justify-between gap-4 py-5 sm:flex-row sm:items-start"
                 >
-                  <p className="text-sm font-semibold text-[var(--ink-primary)] dark:text-[#F5F7FF]">
-                    {org.name}
-                  </p>
-                  <p className="font-mono-num text-[11px] text-[var(--accent-cyan)]">
-                    {org.note}
-                  </p>
+                  <div className="w-36 shrink-0 space-y-1 font-mono-num text-xs">
+                    <p
+                      className={
+                        evt.isUpcoming
+                          ? 'font-semibold text-[var(--accent-cyan)]'
+                          : 'font-medium text-[var(--ink-secondary)]'
+                      }
+                    >
+                      {evt.dateLabel}
+                    </p>
+                    <p className="text-[11px] text-[var(--ink-muted)]">{evt.city}</p>
+                  </div>
+
+                  <div className="flex-1 space-y-1.5">
+                    <h3 className="text-base font-semibold text-[var(--ink-primary)] sm:text-lg">
+                      {evt.title}
+                    </h3>
+                    <p className="text-sm text-[var(--ink-secondary)]">{evt.summary}</p>
+                    <p className="font-mono-num text-[11px] text-[var(--ink-muted)]">
+                      Host: {evt.speakerOrHost}
+                    </p>
+                  </div>
+
+                  <a
+                    href={evt.actionUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex shrink-0 items-center gap-1 self-start font-mono-num text-xs font-semibold text-[var(--accent-primary)] hover:underline dark:text-[#32D6E9]"
+                  >
+                    <span>{evt.actionLabel}</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </a>
                 </div>
               ))}
             </div>
+          </div>
 
-            <div>
-              <Button to="/partners" variant="primary" size="md" rightIcon={<Handshake className="h-4 w-4" />}>
-                Partner With Us
-              </Button>
+          {/* Partner Lineage & NGO Governance */}
+          <div className="space-y-6 lg:col-span-5">
+            <div className="space-y-1.5">
+              <p className="font-mono-num text-[11px] font-semibold tracking-[0.14em] text-[var(--accent-violet)] uppercase">
+                Partners &amp; Governance
+              </p>
+              <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+                Bridges built on real operators.
+              </h2>
             </div>
-          </Card>
 
-          {/* Honest Editorial Community Narrative */}
-          <Card padding="lg" className="flex flex-col justify-between space-y-6 lg:col-span-5">
-            <div className="space-y-3">
-              <Badge tone="emerald">Editorial Community Story</Badge>
-              <h3 className="text-2xl font-semibold">
-                Why 5,000+ builders show up every week
-              </h3>
-              <p className="text-sm leading-relaxed text-[var(--ink-secondary)]">
-                InteractUp began with a simple belief: students don&rsquo;t need another passive
-                lecture—they need a fearless practice stage. Through 100% free Mon/Wed Fluency Chapters,
-                intimate 6–7 peer Mind Nutrients circles, theatre workshops, and live showcases,
-                members build confidence through real action.
-              </p>
+            <div className="overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+              <div className="divide-y divide-[var(--border-subtle)]">
+                {[
+                  { name: 'Blueprint Syndicate Partners', role: 'Startup Pitch Channel' },
+                  { name: 'Bain & Company (VP)', role: 'Leader Talk Speaker Lineage' },
+                  { name: 'Paytm (VP)', role: 'Leader Talk Speaker Lineage' },
+                  { name: 'Volvo India (HR Lead)', role: 'Leader Talk Speaker Lineage' },
+                ].map((org) => (
+                  <div
+                    key={org.name}
+                    className="flex items-center justify-between gap-4 px-5 py-3.5"
+                  >
+                    <span className="text-sm font-semibold text-[var(--ink-primary)]">
+                      {org.name}
+                    </span>
+                    <span className="font-mono-num text-[11px] text-[var(--ink-muted)] text-right">
+                      {org.role}
+                    </span>
+                  </div>
+                ))}
+              </div>
+
+              <div className="space-y-4 border-t border-[var(--border-subtle)] bg-[var(--bg-well)] p-5">
+                <p className="text-xs leading-relaxed text-[var(--ink-secondary)]">
+                  <strong className="text-[var(--ink-primary)]">NGO Governance:</strong> Led by the
+                  2026–2027 National Core Committee (President Megha + 8 Core Members), keeping every
+                  core student fluency and circle initiative 100% free.
+                </p>
+                <div className="flex flex-wrap gap-2.5">
+                  <Button
+                    to="/partners"
+                    variant="secondary"
+                    size="sm"
+                    leftIcon={<Handshake className="h-3.5 w-3.5" />}
+                  >
+                    Partner With Us
+                  </Button>
+                  <Button
+                    to="/impact"
+                    variant="ghost"
+                    size="sm"
+                    rightIcon={<ArrowRight className="h-3.5 w-3.5" />}
+                  >
+                    View Committee &amp; Impact
+                  </Button>
+                </div>
+              </div>
             </div>
-            <div className="space-y-2 border-t border-[var(--border-subtle)] pt-4 text-xs text-[var(--ink-muted)]">
-              <p>
-                <strong className="text-[var(--ink-primary)]">Governance:</strong> Led by the 2026–2027 National Core Committee (President Megha + 8 Core Members).
-              </p>
-              <Button to="/impact" variant="ghost" size="sm" rightIcon={<ArrowRight className="h-3.5 w-3.5" />} className="px-0">
-                Read Impact &amp; Governance
-              </Button>
-            </div>
-          </Card>
+          </div>
         </div>
       </section>
 
       {/* ====================================================================
-          10. FINAL CONTACT & CLOSING CTA
+          8. EDITORIAL CLOSING CTA + OFFICIAL BRAND SEAL
       ==================================================================== */}
       <section
         id="contact"
-        className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28"
+        className="mt-20 border-t border-[var(--border-subtle)] bg-[var(--bg-surface)]/80 lg:mt-28"
       >
-        <BorderGlow
-          colors={['#456BFF', '#8055FF', '#32D6E9']}
-          backgroundColor={isLight ? '#EEF2FF' : '#0D1222'}
-          borderRadius={24}
-          className="overflow-hidden p-7 text-center text-[var(--ink-primary)] dark:text-[#F5F7FF] sm:p-14"
-        >
-          <div className="mx-auto max-w-2xl space-y-6">
-            <Badge tone="emerald" pulse>
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 sm:px-6 md:grid-cols-12 lg:px-8 lg:py-20">
+          <div className="space-y-5 md:col-span-8">
+            <p className="font-mono-num text-[11px] font-semibold tracking-[0.14em] text-[var(--accent-cyan)] uppercase">
               Open Community · Nationwide
-            </Badge>
-            <h2 className="text-3xl font-bold tracking-tight text-[var(--ink-primary)] dark:text-[#F5F7FF] sm:text-5xl">
+            </p>
+            <h2 className="text-3xl font-bold tracking-[-0.03em] leading-[1.06] text-[var(--ink-primary)] sm:text-5xl">
               Your Next Chapter Starts Here.
             </h2>
-            <p className="text-base text-[var(--ink-secondary)] dark:text-[#A3AAC0] sm:text-lg">
-              Join a community of ambitious individuals creating opportunities, building connections
-              and shaping the future.
+            <p className="max-w-2xl text-base text-[var(--ink-secondary)] sm:text-lg">
+              Join 5,000+ students, founders, and campus leaders building real communication skill,
+              ventures, and community momentum across India.
             </p>
-            <div className="flex flex-wrap justify-center gap-3.5 pt-2">
+            <div className="flex flex-wrap gap-3 pt-2">
               <Button
                 href={OFFICIAL_LINKS.whatsappCommunity}
                 variant="primary"
@@ -1050,7 +1298,31 @@ export function HomePage() {
               </Button>
             </div>
           </div>
-        </BorderGlow>
+
+          <div className="flex flex-col items-start gap-3 md:col-span-4 md:items-end">
+            <GlareHover
+              background="transparent"
+              borderRadius="24px"
+              borderColor="transparent"
+              glareColor={isLight ? '#3659F5' : '#32D6E9'}
+              glareOpacity={isLight ? 0.28 : 0.2}
+              blendMode={isLight ? 'normal' : 'screen'}
+              variant="streak"
+              rimGlint
+            >
+              <div className="rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-[var(--shadow-card)]">
+                <InteractUpLogo variant="full" className="h-36 w-40 sm:h-40 sm:w-44" />
+              </div>
+            </GlareHover>
+            <Link
+              to="/partners"
+              className="inline-flex items-center gap-1.5 font-mono-num text-[11px] text-[var(--ink-muted)] hover:text-[var(--ink-primary)]"
+            >
+              <Rocket className="h-3.5 w-3.5 text-[var(--accent-primary)]" />
+              <span>Blueprint Syndicate &amp; Partnerships</span>
+            </Link>
+          </div>
+        </div>
       </section>
     </div>
   );
