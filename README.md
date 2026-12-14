@@ -61,4 +61,4 @@ Includes [vercel.json](vercel.json) with SPA fallback rewrites (`/(.*) -> /index
 | **Neel** — Features & Functionality Lead | Opportunities Hub, Circle Finder matchmaker, Growth Passport & 30s Speaker Booth | `neel` |
 | **Yash** — UX, Content & Supporting Pages Lead | Events Explorer, Campus Connect & Immersion, Partnerships, Impact & Committee Directory | `yash` |
 
-All feature development integrates into `main` via Pull Requests (see [docs/TEAM_WORKFLOW.md](docs/TEAM_WORKFLOW.md)).
+All feature development integrates into `main` via Pull Requests.
