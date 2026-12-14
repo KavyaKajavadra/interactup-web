@@ -19,6 +19,8 @@ Thumbs.db
 !.vscode/extensions.json
 !.vscode/settings.json
 
-# Generated video renders (uploaded to Google Drive rather than Git)
+# Generated video renders & local agent skill installs (not needed in Git/Vercel builds)
 brag-output/
 docs/deliverables/*.mp4
+.agents/skills/
+skills-lock.json
